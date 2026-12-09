@@ -43,8 +43,11 @@
   if (menuBtn) menuBtn.addEventListener('click', function(){ setMenu(!document.body.classList.contains('menu-open')); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
 
+  /* SNS：URL未設定（準備中）のリンクは押してもページ先頭へ飛ばさない */
+  document.querySelectorAll('a[data-sns-pending]').forEach(function(a){ a.addEventListener('click', function(ev){ ev.preventDefault(); }); });
+
   /* アンカー：固定ヘッダー分ずらす＋メニューを閉じる */
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(ev){
+  document.querySelectorAll('a[href^="#"]:not([data-sns-pending])').forEach(function(a){ a.addEventListener('click', function(ev){
     var id=a.getAttribute('href'); if(id.length<2) return; var el=document.querySelector(id); if(!el) return;
     ev.preventDefault(); setMenu(false);
     var y=el.getBoundingClientRect().top+scrollY-(id==='#top'?0:64); scrollTo({top:y, behavior: reduce?'auto':'smooth'}); }); });
