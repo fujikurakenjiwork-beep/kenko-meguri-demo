@@ -60,6 +60,29 @@
     o2.observe(kv); o2.observe(contact);
   }
 
+  /* 15秒動画：見えている間だけ再生（音声なし・ループ）。タップで一時停止／再開。動きを減らす設定では自動再生しない */
+  var reels = document.querySelectorAll('.js-reel');
+  if (reels.length) {
+    reels.forEach(function(v){
+      v.muted = true;
+      v.addEventListener('click', function(){ v.dataset.user = v.paused ? 'play' : 'pause'; if (v.paused) v.play(); else v.pause(); });
+      v.addEventListener('play', function(){ v.closest('.reel').classList.add('is-playing'); });
+      v.addEventListener('pause', function(){ v.closest('.reel').classList.remove('is-playing'); });
+    });
+    if (reduce) {
+      reels.forEach(function(v){ v.controls = true; });
+    } else {
+      var o3 = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          var v = e.target;
+          if (e.isIntersecting && v.dataset.user !== 'pause') { var p = v.play(); if (p && p.catch) p.catch(function(){ v.controls = true; }); }
+          else if (!e.isIntersecting) v.pause();
+        });
+      }, {threshold:.35});
+      reels.forEach(function(v){ o3.observe(v); });
+    }
+  }
+
   /* フォーム：簡易バリデーション → thanks.html（デモのため送信しない／要差替） */
   var form = document.querySelector('.js-form');
   if (form) {

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261209b">
+<link rel="stylesheet" href="assets/style.css?v=20261209d">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -87,32 +87,38 @@
       </ul>
     </div>
 
-    <div class="device kv-in" style="--delay:200ms">
-      <div class="app" role="img" aria-label="認定取得までの進み方の例：健康宣言と体制づくりが完了し、申請書類の作成を代行中。翌年3月に認定。">
-        <div class="app-top" aria-hidden="true"><span>認定取得までの進み方（例）</span><b>伴走中</b></div>
-        <div class="ring" aria-hidden="true">
-          <svg viewBox="0 0 220 220">
-            <defs>
-              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#a9c0b3"/>
-                <stop offset="55%" stop-color="#5f8a7a"/>
-                <stop offset="100%" stop-color="#2f5d4f"/>
-              </linearGradient>
-            </defs>
-            <circle class="track" cx="110" cy="110" r="92"/>
-            <circle class="arc" cx="110" cy="110" r="92"/>
-            <g class="orbit"><circle class="dot" cx="202" cy="110" r="4.5"/></g>
-          </svg>
-          <div class="ring-label"><span class="score">3<small style="font-size:.45em;color:var(--ink-2)">/4</small></span><small>段階まで進行</small></div>
-        </div>
-        <dl class="metrics" aria-hidden="true">
-          <div class="metric"><dt>第1段階・完了 ✓</dt><dd class="ja">健康宣言</dd></div>
-          <div class="metric"><dt>第2段階・完了 ✓</dt><dd class="ja">体制づくり</dd></div>
-          <div class="metric is-now"><dt>第3段階・進行中</dt><dd class="ja">申請（8〜10月）</dd></div>
-          <div class="metric"><dt>第4段階</dt><dd class="ja">認定（翌3月）</dd></div>
-        </dl>
-        <p class="app-msg" aria-hidden="true"><i>担当</i>申請書類の作成はこちらで進めています。社長の健康診断だけ、受診をお願いします。</p>
+    <figure class="kv-visual kv-in" style="--delay:200ms">
+      <img src="images/photo/banner-sharoushi.jpg" alt="健康経営 社労士提携 ― 健康と働きやすい職場づくりを専門家と連携してサポート" width="1600" height="900" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<!-- 2.2 15秒動画（KV直下：バナーの次に「動き」で要点を伝える） -->
+<section class="reels-section" id="movie">
+  <div class="inner reels-wrap">
+    <div class="reels-copy">
+      <p class="kicker reveal">15秒でわかる</p>
+      <h2 class="h2 h2--sm reveal">建設業の<em>健康経営</em>と、<br>現場を守る<em>備え</em>。</h2>
+      <p class="lead reveal" style="margin-top:20px">認定で何が変わるのか。リチウムイオンバッテリー火災や設備の老朽化に、どう備えるのか。要点を、それぞれ15秒の動画にまとめました。</p>
+      <div class="kv-cta reveal" style="margin-top:28px">
+        <a class="btn btn--accent" href="#contact">資料を請求する <span class="arrow" aria-hidden="true">→</span></a>
       </div>
+    </div>
+    <div class="reels stagger">
+      <figure class="reel" style="--i:0">
+        <div class="reel-frame">
+          <video class="js-reel" src="movies/kenko-keiei-15s.mp4#t=0.5" muted loop playsinline preload="metadata" width="1080" height="1920"
+            aria-label="健康経営編の動画（15秒・音声なし）。建設業の社長に向けて、健康経営優良法人の認定で入札加点・金利優遇・人材確保と定着に効くことを紹介。"></video>
+        </div>
+        <figcaption><b>健康経営編</b><span>認定で、入札・融資・採用が変わる</span></figcaption>
+      </figure>
+      <figure class="reel" style="--i:1">
+        <div class="reel-frame">
+          <video class="js-reel" src="movies/fire-longlife-15s.mp4#t=0.5" muted loop playsinline preload="metadata" width="1080" height="1920"
+            aria-label="火災対策と長寿命化編の動画（15秒・音声なし）。リチウム電池火災への備えと、塗るとガラスの膜になるコーティングによるインフラの長寿命化を紹介。"></video>
+        </div>
+        <figcaption><b>火災対策と長寿命化編</b><span>バッテリー火災と老朽化に備える</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -407,12 +413,11 @@
       <h2 class="h2 h2--sm reveal">プロジェクトと組み合わせやすい、<br>主な助成金・奨励金。</h2>
       <p class="h-sub reveal">職場環境を整えることで、対象になる場合があります。</p>
     </div>
-    <div class="partner reveal">
-      <figure class="partner-img"><img src="images/photo/banner-sharoushi.jpg" alt="健康経営 社労士提携 ― 健康と働きやすい職場づくりを専門家と連携してサポート" width="1600" height="900" loading="lazy"></figure>
+    <div class="callout reveal" style="margin:0 0 clamp(40px,5vw,64px)">
+      <span class="callout-tag">社労士提携</span>
       <div>
-        <p class="callout-tag" style="display:inline-block">社労士提携</p>
-        <h3 class="h3" style="margin-top:16px">助成金の申請は、<br>提携の<em>社会保険労務士</em>がサポート。</h3>
-        <p class="lead" style="margin-top:14px">使える制度の選定は毎月の面談で私たちが、申請の手続きは提携の社会保険労務士が担当します。健康づくりと働きやすい職場づくりを、専門家と連携して進めます。</p>
+        <h3>助成金の申請は、提携の社会保険労務士がサポートします。</h3>
+        <p>使える制度の選定は毎月の面談で私たちが、申請の手続きは提携の社会保険労務士が担当します。健康づくりと働きやすい職場づくりを、専門家と連携して進めます。</p>
       </div>
     </div>
     <!-- 要確認: 各制度の年度・支給額・受付期間（年度ごとに変わる） -->
@@ -433,11 +438,41 @@
 <!-- 11. 認定までの流れ -->
 <section id="flow">
   <div class="inner">
-    <div class="sec-head">
-      <p class="kicker reveal">認定までの流れ</p>
-      <h2 class="h2 reveal"><em>4つの手順</em>で、<br>認定まで進みます。</h2>
-      <p class="h-sub reveal">申請は年に一度。早めに準備を始めるほど、確実に間に合います。</p>
+    <div class="flow-head">
+      <div class="sec-head">
+        <p class="kicker reveal">認定までの流れ</p>
+        <h2 class="h2 reveal"><em>4つの手順</em>で、<br>認定まで進みます。</h2>
+        <p class="h-sub reveal">申請は年に一度。早めに準備を始めるほど、確実に間に合います。</p>
+      </div>
+      <div class="device reveal">
+        <div class="app" role="img" aria-label="認定取得までの進み方の例：健康宣言と体制づくりが完了し、申請書類の作成を代行中。翌年3月に認定。">
+          <div class="app-top" aria-hidden="true"><span>認定取得までの進み方（例）</span><b>伴走中</b></div>
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 220 220">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#a9c0b3"/>
+                  <stop offset="55%" stop-color="#5f8a7a"/>
+                  <stop offset="100%" stop-color="#2f5d4f"/>
+                </linearGradient>
+              </defs>
+              <circle class="track" cx="110" cy="110" r="92"/>
+              <circle class="arc" cx="110" cy="110" r="92"/>
+              <g class="orbit"><circle class="dot" cx="202" cy="110" r="4.5"/></g>
+            </svg>
+            <div class="ring-label"><span class="score">3<small style="font-size:.45em;color:var(--ink-2)">/4</small></span><small>段階まで進行</small></div>
+          </div>
+          <dl class="metrics" aria-hidden="true">
+            <div class="metric"><dt>第1段階・完了 ✓</dt><dd class="ja">健康宣言</dd></div>
+            <div class="metric"><dt>第2段階・完了 ✓</dt><dd class="ja">体制づくり</dd></div>
+            <div class="metric is-now"><dt>第3段階・進行中</dt><dd class="ja">申請（8〜10月）</dd></div>
+            <div class="metric"><dt>第4段階</dt><dd class="ja">認定（翌3月）</dd></div>
+          </dl>
+          <p class="app-msg" aria-hidden="true"><i>担当</i>申請書類の作成はこちらで進めています。社長の健康診断だけ、受診をお願いします。</p>
+        </div>
+      </div>
     </div>
+
     <ol class="steps stagger">
       <li class="step" style="--i:0"><span class="no">手順 1</span><h3>無料相談・現状の確認</h3><p>会社の規模や所在地、いまの取り組みをうかがい、認定までの道筋と使える助成金を整理します。</p></li>
       <li class="step" style="--i:1"><span class="no">手順 2</span><h3>健康宣言・社内説明会</h3><p>経営者の健康宣言をつくり、従業員向けにオンラインで目的と使い方を共有します。</p></li>
@@ -573,6 +608,6 @@
 
 <div class="cta-fixed"><a class="btn" href="#contact">無料で相談する</a></div>
 
-<script src="assets/main.js?v=20261209b"></script>
+<script src="assets/main.js?v=20261209d"></script>
 </body>
 </html>
