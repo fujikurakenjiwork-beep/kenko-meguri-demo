@@ -60,6 +60,48 @@
     o2.observe(kv); o2.observe(contact);
   }
 
+  /* 文字マーキー：2段・左右逆向き。ホバーしても止めない（:hover で一時停止する指定は置かない）。
+     画面幅より長くなるまで文言を繰り返し、同じものをもう1組つなげて継ぎ目なく流す。速度は data-speed（px/秒） */
+  var mqRows = [].slice.call(document.querySelectorAll('.js-marquee'));
+  function buildMarquee(row){
+    var track = row.querySelector('.mq-track'); if (!track) return;
+    if (!row._src) row._src = track.querySelector('.mq-group').innerHTML;
+    track.innerHTML = '<div class="mq-group">' + row._src + '</div>';
+    var group = track.firstChild, guard = 0;
+    while (group.scrollWidth < window.innerWidth * 1.15 && guard++ < 24) group.insertAdjacentHTML('beforeend', row._src);
+    track.appendChild(group.cloneNode(true));
+    var speed = parseFloat(row.dataset.speed || '40');
+    track.style.setProperty('--mq-dur', (group.scrollWidth / speed).toFixed(1) + 's');
+    if (row.hasAttribute('data-reverse')) track.classList.add('is-reverse');
+  }
+  if (mqRows.length) {
+    mqRows.forEach(buildMarquee);
+    var mqW = window.innerWidth, mqTimer;
+    window.addEventListener('resize', function(){
+      clearTimeout(mqTimer);
+      mqTimer = setTimeout(function(){ if (Math.abs(window.innerWidth - mqW) > 40){ mqW = window.innerWidth; mqRows.forEach(buildMarquee); } }, 200);
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ mqRows.forEach(buildMarquee); });
+  }
+
+  /* 奥行き：data-depth の要素を、画面中央との距離に比例してずらす（＋で奥＝ゆっくり、−で手前＝速く）。
+     transform を使うアニメーションと干渉しないよう、独立した translate プロパティで動かす */
+  var depthEls = [].slice.call(document.querySelectorAll('[data-depth]'));
+  if (depthEls.length && !reduce) {
+    var bases = [], dTick = false;
+    var measure = function(){
+      bases = depthEls.map(function(el){ el.style.translate = '0 0'; var r = el.getBoundingClientRect(); return r.top + window.scrollY + r.height / 2; });
+    };
+    var paint = function(){
+      dTick = false; var c = window.scrollY + window.innerHeight / 2;
+      depthEls.forEach(function(el, i){ el.style.translate = '0 ' + ((c - bases[i]) * parseFloat(el.dataset.depth)).toFixed(1) + 'px'; });
+    };
+    measure(); paint();
+    window.addEventListener('scroll', function(){ if (!dTick){ dTick = true; requestAnimationFrame(paint); } }, {passive:true});
+    window.addEventListener('resize', function(){ measure(); paint(); });
+    window.addEventListener('load', function(){ measure(); paint(); });
+  }
+
   /* 15秒動画：見えている間だけ再生（音声なし・ループ）。タップで一時停止／再開。動きを減らす設定では自動再生しない */
   var reels = document.querySelectorAll('.js-reel');
   if (reels.length) {
