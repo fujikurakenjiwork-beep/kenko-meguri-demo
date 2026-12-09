@@ -439,3 +439,31 @@ fieldset.field{border:0}
 .chip b,.footer-links b{font-weight:700;letter-spacing:.12em}
 .callout-tag{font-weight:700;letter-spacing:.14em}
 .faq summary::before{font-weight:900}
+
+/* =========================================================
+   17. 写真 — 同一グレードで統一、角丸＋下からの陰影で文字をのせる
+   ========================================================= */
+.photo-section{padding-top:0;padding-bottom:0}
+.photo-band,.photo,.partner-img{position:relative;margin:0;overflow:hidden;border-radius:calc(var(--radius) + 6px);isolation:isolate}
+.photo-band img,.photo img,.partner-img img,.scene-art--photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.03) brightness(1.02)}
+.photo-band{aspect-ratio:21/9}
+.photo-band img{object-position:50% 35%}
+.photo-band::after,.photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(var(--dark-rgb),0) 40%,rgba(var(--dark-rgb),.28) 68%,rgba(var(--dark-rgb),.72) 100%)}
+.photo-band figcaption,.photo figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;color:#fff;font-weight:900;letter-spacing:.06em;line-height:1.5;
+  text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.photo-band figcaption{padding:clamp(20px,4vw,48px);font-size:clamp(20px,2.8vw,38px)}
+.photo{aspect-ratio:16/10}
+.photo figcaption{padding:20px 24px;font-size:clamp(15px,1.5vw,19px)}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,28px);margin-bottom:clamp(40px,5vw,64px)}
+.scene-art--photo{overflow:hidden}
+.scene-art--photo::before{display:none}
+.partner{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,56px);align-items:center;margin-bottom:clamp(48px,6vw,80px)}
+.partner-img{aspect-ratio:16/9;box-shadow:0 18px 40px -28px rgba(var(--dark-rgb),.45)}
+@media (max-width:899px){.partner{grid-template-columns:1fr}}
+@media (max-width:767px){
+  .photo-band{aspect-ratio:4/3}
+  .photo-pair{grid-template-columns:1fr}
+}
+.photo-band figcaption .ib,.photo figcaption .ib{display:inline-block}
+@media (max-width:767px){.photo-band figcaption{font-size:19px;padding:20px}}
