@@ -1,0 +1,4 @@
+# ローカル専用（dev サーバー設定など）
+.claude/
+Thumbs.db
+desktop.ini

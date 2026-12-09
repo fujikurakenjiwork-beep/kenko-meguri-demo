@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 夜：AIチャットの一次回答 → 保健師へ引き継ぎ -->
+  <!-- 月と星 -->
+  <path d="M96 40a26 26 0 1 0 30 34 22 22 0 0 1 -30 -34z" fill="#e9e3d2" stroke="#c9bd9e" stroke-width="1.5"/>
+  <g fill="#c9bd9e"><circle cx="152" cy="40" r="2"/><circle cx="62" cy="96" r="1.6"/><circle cx="170" cy="78" r="1.4"/></g>
+  <!-- ユーザーの吹き出し -->
+  <rect x="190" y="38" width="148" height="44" rx="16" fill="#ffffff" stroke="#2f5d4f" stroke-width="2"/>
+  <path d="M318 82l10 12-2-12" fill="#ffffff" stroke="#2f5d4f" stroke-width="2"/>
+  <rect x="206" y="52" width="96" height="6" rx="3" fill="#2f5d4f" opacity=".35"/>
+  <rect x="206" y="64" width="64" height="6" rx="3" fill="#2f5d4f" opacity=".2"/>
+  <!-- AIの返答 -->
+  <circle cx="84" cy="146" r="18" fill="#2f5d4f"/>
+  <text x="84" y="150" font-family="Georgia,serif" font-size="12" fill="#ffffff" text-anchor="middle">AI</text>
+  <rect x="112" y="112" width="200" height="68" rx="16" fill="#e7eee9" stroke="#2f5d4f" stroke-width="2"/>
+  <rect x="128" y="128" width="150" height="6" rx="3" fill="#2f5d4f" opacity=".45"/>
+  <rect x="128" y="141" width="168" height="6" rx="3" fill="#2f5d4f" opacity=".25"/>
+  <rect x="128" y="154" width="110" height="6" rx="3" fill="#2f5d4f" opacity=".25"/>
+  <!-- 保健師へ引き継ぎ -->
+  <path d="M220 196c26 18 60 18 84 0" stroke="#5f8a7a" stroke-width="2" stroke-dasharray="3 6"/>
+  <path d="M298 190l7 6-9 4" stroke="#5f8a7a" stroke-width="2"/>
+  <circle cx="330" cy="200" r="18" fill="#ffffff" stroke="#2f5d4f" stroke-width="2"/>
+  <circle cx="330" cy="195" r="5" stroke="#2f5d4f" stroke-width="2"/>
+  <path d="M320 211c2-6 6-8 10-8s8 2 10 8" stroke="#2f5d4f" stroke-width="2"/>
+  <path d="M326 186h8M330 182v8" stroke="#a5583b" stroke-width="1.6" opacity=".8"/>
+</svg>

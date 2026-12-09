@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ※デモサイト：ブランド名「MEGURI」・会社情報・数値・利用者の声はすべてサンプルです（要差替） -->
+<title>MEGURI | 毎日の記録がめぐって、からだを守る健康管理サービス</title>
+<meta name="description" content="MEGURI（めぐり）は、歩数・睡眠・血圧・体重などの毎日の記録と健康診断の結果をひとつにまとめ、AIと保健師が「気づく・整える」までを伴走する健康管理サービスです。個人向けアプリと法人向け健康経営プランがあります。">
+<meta name="theme-color" content="#f7f5ef">
+<!-- 要差替: 公開URLが決まったら canonical / og:url / og:image を設定 -->
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MEGURI | 毎日の記録がめぐって、からだを守る健康管理サービス">
+<meta property="og:description" content="毎日の記録と健診結果をひとつに。AIと保健師が、気づく・整えるまで伴走します。">
+<meta property="og:url" content="https://example.com/">
+<link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"Organization","name":"MEGURI（サンプル）","url":"https://example.com/","logo":"https://example.com/images/logo-mark.svg",
+     "address":{"@type":"PostalAddress","addressRegion":"東京都","addressLocality":"〇〇区","streetAddress":"〇〇 1-2-3（要差替）","addressCountry":"JP"},
+     "telephone":"03-0000-0000"},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"医療行為や診断はしてもらえますか？","acceptedAnswer":{"@type":"Answer","text":"MEGURIは診断・治療を行うサービスではありません。記録の見える化と生活習慣のアドバイス、受診のおすすめまでを行い、必要に応じて医療機関の受診をご案内します。"}},
+      {"@type":"Question","name":"どんな機器と連携できますか？","acceptedAnswer":{"@type":"Answer","text":"スマートフォンの歩数・睡眠データのほか、Bluetooth対応の体重計・血圧計と連携できます。機器がなくても手入力で記録できます。"}}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="bg-canvas" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<!-- 0. ローディング：リングが一周して開く（KVのリングへ連続） -->
+<div id="loading" aria-hidden="true">
+  <div class="loader">
+    <svg viewBox="0 0 72 72"><circle class="track" cx="36" cy="36" r="32"/><circle class="arc" cx="36" cy="36" r="32"/></svg>
+    <div class="word js-split">MEGURI</div>
+  </div>
+</div>
+
+<!-- 1. ヘッダー -->
+<header class="header">
+  <a class="logo" href="#top" aria-label="MEGURI トップへ">
+    <img src="images/logo-mark.svg" alt="" width="26" height="26">MEGURI
+  </a>
+  <nav class="nav" aria-label="メイン">
+    <a href="#concept">Concept</a><a href="#service">Service</a><a href="#voice">Voice</a><a href="#price">Price</a><a href="#faq">FAQ</a><a href="#company">Company</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn btn--accent" href="#contact">無料で相談する</a>
+    <button class="menu-btn js-menu" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="モバイルメニュー">
+  <a href="#concept">Concept<small>めぐりの考え方</small></a>
+  <a href="#service">Service<small>できること</small></a>
+  <a href="#voice">Voice<small>利用者の声</small></a>
+  <a href="#price">Price<small>料金</small></a>
+  <a href="#faq">FAQ<small>よくある質問</small></a>
+  <a href="#contact">Contact<small>お問い合わせ</small></a>
+</nav>
+
+<main id="top">
+<!-- 2. KV：h1は理念。キー演出＝「めぐる」リング（ここ1箇所だけ） -->
+<section class="kv">
+  <div class="inner">
+    <div>
+      <p class="kicker kv-in" style="--delay:0ms">HEALTH MANAGEMENT SERVICE</p>
+      <p class="h-display kv-in" style="--delay:90ms" aria-hidden="true">Health,<br>in <em>circulation.</em></p>
+      <h1 class="kv-in" style="--delay:180ms">毎日の小さな記録が、めぐって、<br>あなたのからだを守る。</h1>
+      <p class="lead kv-in" style="--delay:260ms">歩数・睡眠・血圧・体重、そして年に一度の健康診断。ばらばらだった数字をひとつにまとめ、AIと保健師が「気づく」から「整える」まで伴走します。</p>
+      <div class="kv-cta kv-in" style="--delay:340ms">
+        <a class="btn btn--accent" href="#contact">無料で相談する <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="#service">できることを見る</a>
+      </div>
+      <ul class="kv-badges kv-in" style="--delay:420ms">
+        <li>30日間 無料でお試し</li><li>保健師にチャット相談</li><li>法人の健康経営にも</li>
+      </ul>
+    </div>
+
+    <div class="device kv-in" style="--delay:200ms">
+      <div class="app" role="img" aria-label="MEGURIアプリの画面例：今日のめぐりスコア82、睡眠7時間12分、歩数8,420歩、血圧118/76、体重62.4kg">
+        <div class="app-top" aria-hidden="true"><span>12月9日（水）</span><b>今日のめぐり</b></div>
+        <div class="ring" aria-hidden="true">
+          <svg viewBox="0 0 220 220">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a9c0b3"/>
+                <stop offset="55%" stop-color="#5f8a7a"/>
+                <stop offset="100%" stop-color="#2f5d4f"/>
+              </linearGradient>
+            </defs>
+            <circle class="track" cx="110" cy="110" r="92"/>
+            <circle class="arc" cx="110" cy="110" r="92"/>
+            <g class="orbit"><circle class="dot" cx="202" cy="110" r="4.5"/></g>
+          </svg>
+          <div class="ring-label"><span class="score">82</span><small>めぐりスコア</small></div>
+        </div>
+        <dl class="metrics" aria-hidden="true">
+          <div class="metric"><dt>睡眠</dt><dd>7:12<small>h</small></dd></div>
+          <div class="metric"><dt>歩数</dt><dd>8,420<small>歩</small></dd></div>
+          <div class="metric"><dt>血圧</dt><dd>118/76</dd></div>
+          <div class="metric"><dt>体重</dt><dd>62.4<small>kg</small></dd></div>
+        </dl>
+        <p class="app-msg" aria-hidden="true"><i>AI</i>先週より睡眠が平均24分のびました。この調子で、寝る前の画面時間を続けて控えてみましょう。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. コンセプト：ブランドの動詞「めぐる」 -->
+<section id="concept">
+  <div class="inner concept">
+    <div>
+      <p class="kicker reveal">CONCEPT</p>
+      <h2 class="h2 reveal">Measure, notice,<br>adjust, continue.</h2>
+      <p class="h-sub reveal">健康は、がんばるものではなく、めぐらせるもの。</p>
+      <p class="lead reveal" style="margin-top:32px">健康診断の結果は、届いたその日に引き出しへ。体重計の数字は、見て終わり。多くの人にとって、健康の情報は「測ったまま」止まっています。</p>
+      <p class="lead reveal" style="margin-top:18px">MEGURIは、測る・気づく・整える・続けるの4つを一つの輪にします。輪が回りはじめると、意志の力に頼らなくても、からだは少しずつ良い方へ向かいます。</p>
+    </div>
+    <div class="cycle reveal" aria-label="測る、気づく、整える、続けるの4つが循環する図">
+      <svg viewBox="0 0 440 440" aria-hidden="true">
+        <circle class="c-track" cx="220" cy="220" r="160"/>
+        <path class="c-arrow" d="M322 98 a160 160 0 0 1 36 52"/><path class="c-arrow" d="M352 150 l6 0 l0 -6" />
+        <path class="c-arrow" d="M342 322 a160 160 0 0 1 -52 36"/><path class="c-arrow" d="M290 352 l0 6 l6 0"/>
+        <path class="c-arrow" d="M118 342 a160 160 0 0 1 -36 -52"/><path class="c-arrow" d="M88 290 l-6 0 l0 6"/>
+        <path class="c-arrow" d="M98 118 a160 160 0 0 1 52 -36"/><path class="c-arrow" d="M150 88 l0 -6 l-6 0"/>
+      </svg>
+      <div class="node node--1"><b>Measure</b><span>測る</span><p>機器連携で自動記録</p></div>
+      <div class="node node--2"><b>Notice</b><span>気づく</span><p>変化をAIがお知らせ</p></div>
+      <div class="node node--3"><b>Adjust</b><span>整える</span><p>保健師と小さな一歩</p></div>
+      <div class="node node--4"><b>Continue</b><span>続ける</span><p>習慣になるまで伴走</p></div>
+      <div class="cycle-core"><b>MEGURI</b><small>めぐり</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="hairline" aria-hidden="true"></div>
+
+<!-- 4. サービス：見出しは機能名ではなく利用シーン -->
+<section id="service">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="kicker reveal">SERVICE</p>
+      <h2 class="h2 reveal">Scenes with MEGURI</h2>
+      <p class="h-sub reveal">暮らしのなかで、MEGURIがそっと働く4つの場面。</p>
+    </div>
+    <div class="scenes">
+      <article class="scene reveal">
+        <div class="scene-art"><img src="images/scene-morning.svg" alt="体重計とスマートフォンが自動でつながるイラスト" width="400" height="250" loading="lazy"></div>
+        <p class="scene-tag">01 ／ 自動記録</p>
+        <h3>朝、体重計に乗るだけで、<br>今日の記録が終わっている。</h3>
+        <p>スマートフォンの歩数・睡眠に加え、体重計や血圧計のデータも自動で取り込みます。入力の手間がないから、記録が途切れません。</p>
+      </article>
+      <article class="scene reveal">
+        <div class="scene-art"><img src="images/scene-checkup.svg" alt="健康診断の結果票にチェックが入っていくイラスト" width="400" height="250" loading="lazy"></div>
+        <p class="scene-tag">02 ／ 健診フォロー</p>
+        <h3>「要再検査」の一行を、<br>引き出しにしまわない。</h3>
+        <p>健康診断の結果票を撮影するだけで項目を読み取り、去年との変化をグラフに。気になる数値には、保健師から受診のすすめと予約のリマインドが届きます。</p>
+      </article>
+      <article class="scene reveal">
+        <div class="scene-art"><img src="images/scene-night.svg" alt="夜、月の下でチャットに答えが返ってくるイラスト" width="400" height="250" loading="lazy"></div>
+        <p class="scene-tag">03 ／ AI相談</p>
+        <h3>夜中のちょっとした不安に、<br>まずAIが答えてくれる。</h3>
+        <p>「この頭痛は様子を見ていい？」——24時間、あなたの記録をふまえてAIが一次回答。必要なときは翌営業日に保健師へ引き継ぎ、緊急時は受診先の目安をお伝えします。</p>
+      </article>
+      <article class="scene reveal">
+        <div class="scene-art"><img src="images/scene-team.svg" alt="会社全体の健康状態がグラフで見えるダッシュボードのイラスト" width="400" height="250" loading="lazy"></div>
+        <p class="scene-tag">04 ／ 法人ダッシュボード</p>
+        <h3>会社の健康課題が、<br>個人を特定せずに見えてくる。</h3>
+        <p>部署ごとの睡眠・運動・健診受診率を、個人が特定されない形で集計。健康経営の施策づくりと、その効果測定までを一つの画面で行えます。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 数字（濃色反転） -->
+<section class="section-dark" id="numbers">
+  <div class="inner">
+    <p class="kicker reveal">NUMBERS</p>
+    <h2 class="h2 reveal">Small steps, measured.</h2>
+    <p class="h-sub reveal">続けた人に起きた、小さくて確かな変化。</p>
+    <div class="stats stagger" style="margin-top:64px">
+      <div class="stat" style="--i:0"><div><span class="num js-count-up" data-to="87">0</span><span class="unit">%</span></div><p class="label">3か月後も記録を続けている人の割合</p></div>
+      <div class="stat" style="--i:1"><div><span class="num js-count-up" data-to="1240">0</span><span class="unit">歩</span></div><p class="label">1日あたりの平均歩数の増加</p></div>
+      <div class="stat" style="--i:2"><div><span class="num js-count-up" data-to="24">0</span><span class="unit">時間以内</span></div><p class="label">保健師からの返信の目安</p></div>
+    </div>
+    <!-- 要差替: 実績数値と出典（調査年・対象・人数） -->
+    <p class="note">※デモ用のサンプル数値です。公開時は実績値と出典（調査期間・対象者数）に差し替えてください。</p>
+  </div>
+</section>
+
+<!-- 6. 利用者の声 -->
+<section id="voice">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="kicker reveal">VOICE</p>
+      <h2 class="h2 reveal">Voices</h2>
+      <p class="h-sub reveal">輪がまわりはじめた人たちの話。</p>
+    </div>
+    <!-- 要差替: 掲載許諾を得た実際の声に差し替え。以下は架空のサンプル -->
+    <div class="voices stagger">
+      <figure class="voice" style="--i:0">
+        <blockquote><b>健診の数値を「来年こそ」で終わらせなくなった。</b>去年からの変化がグラフで見えると、さすがに放っておけません。保健師さんの提案が「夕食の主食を半分に」くらいの小ささなのも続いた理由です。</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true">K</span>40代・会社員（サンプル）</figcaption>
+      </figure>
+      <figure class="voice" style="--i:1">
+        <blockquote><b>健康施策の効果を、初めて数字で説明できた。</b>ウォーキング施策の前後で部署ごとの歩数がどう動いたかを経営会議で示せました。個人が特定されない集計なので、社員にも安心して案内できます。</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true">S</span>人事・総務担当（サンプル）</figcaption>
+      </figure>
+      <figure class="voice" style="--i:2">
+        <blockquote><b>夜の不安を、ひとりで抱えなくてよくなった。</b>子どもを寝かしつけたあと、自分の体調が気になっても相談先がなかった。AIがすぐ答えてくれて、必要なときは保健師さんにつないでもらえるのが心強いです。</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true">M</span>30代・パート勤務（サンプル）</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="hairline" aria-hidden="true"></div>
+
+<!-- 7. 料金 -->
+<section id="price">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="kicker reveal">PRICE</p>
+      <h2 class="h2 reveal">Plans</h2>
+      <p class="h-sub reveal">まずは無料で、記録をはじめるところから。</p>
+    </div>
+    <!-- 要差替: 料金・機能は確定後に差し替え -->
+    <div class="plans stagger">
+      <article class="plan" style="--i:0">
+        <h3>Free</h3><p class="for">まず記録をはじめたい方</p>
+        <p class="price">¥0<small>／月</small></p>
+        <ul><li>歩数・睡眠・体重・血圧の記録</li><li>週1回のふりかえりレポート</li><li>健診結果の保存（年1回分）</li></ul>
+        <a class="btn" href="#contact">はじめる</a>
+      </article>
+      <article class="plan plan--main" style="--i:1">
+        <h3>Plus</h3><p class="for">相談しながら整えたい方</p>
+        <p class="price">¥980<small>／月（税込）</small></p>
+        <ul><li>Freeのすべての機能</li><li>AI健康相談（24時間）</li><li>保健師チャット相談（月4回まで）</li><li>健診結果の読み取りと経年グラフ</li></ul>
+        <a class="btn btn--accent" href="#contact">30日間 無料で試す</a>
+      </article>
+      <article class="plan" style="--i:2">
+        <h3>Business</h3><p class="for">健康経営に取り組む企業・団体</p>
+        <p class="price">要相談<small>／50名から</small></p>
+        <ul><li>全従業員にPlus相当を提供</li><li>部署別の健康ダッシュボード</li><li>健診受診率・再検査の管理</li><li>施策の企画・効果測定サポート</li></ul>
+        <a class="btn" href="#contact">資料を請求する</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. はじめ方 -->
+<section id="flow">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="kicker reveal">HOW TO START</p>
+      <h2 class="h2 reveal">Four steps to begin</h2>
+      <p class="h-sub reveal">今日の夜には、最初の記録が残っています。</p>
+    </div>
+    <ol class="steps stagger">
+      <li class="step" style="--i:0"><span class="no">STEP 01</span><h3>アプリを入れて登録</h3><p>メールアドレスだけで登録できます。所要時間は約2分です。</p></li>
+      <li class="step" style="--i:1"><span class="no">STEP 02</span><h3>機器とつなぐ</h3><p>スマートフォンの歩数・睡眠や、お手持ちの体重計・血圧計と連携します。</p></li>
+      <li class="step" style="--i:2"><span class="no">STEP 03</span><h3>健診結果を撮影</h3><p>結果票を撮るだけで項目を読み取り、あなたの基準値をつくります。</p></li>
+      <li class="step" style="--i:3"><span class="no">STEP 04</span><h3>最初の面談</h3><p>保健師とオンラインで15分。無理のない「最初の一歩」を一緒に決めます。</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="hairline" aria-hidden="true"></div>
+
+<!-- 9. FAQ -->
+<section id="faq">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="kicker reveal">FAQ</p>
+      <h2 class="h2 reveal">Questions</h2>
+      <p class="h-sub reveal">よくいただくご質問。</p>
+    </div>
+    <div class="faq reveal">
+      <details><summary>医療行為や診断はしてもらえますか？</summary><p class="a">MEGURIは診断・治療を行うサービスではありません。記録の見える化と生活習慣のアドバイス、受診のおすすめまでを行い、必要に応じて医療機関の受診をご案内します。</p></details>
+      <details><summary>どんな機器と連携できますか？</summary><p class="a">スマートフォンの歩数・睡眠データのほか、Bluetooth対応の体重計・血圧計と連携できます。機器がなくても手入力で記録できます。</p></details>
+      <details><summary>会社に自分の健康情報を見られませんか？</summary><p class="a">法人プランで会社が見られるのは、個人が特定されない形で集計した部署単位のデータだけです。個人の記録や相談内容が本人の同意なく会社に共有されることはありません。</p></details>
+      <details><summary>無料期間が終わると自動で課金されますか？</summary><p class="a">無料期間の終了7日前にお知らせをお送りします。終了日までに解約すれば料金はかかりません。解約はアプリからいつでも行えます。</p></details>
+      <details><summary>保健師にはどんなことを相談できますか？</summary><p class="a">食事・運動・睡眠・ストレスなどの生活習慣、健診結果の見方、受診すべきかどうかの目安など、からだのことなら幅広くご相談いただけます。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. お知らせ・会社概要 -->
+<section id="company">
+  <div class="inner two-col">
+    <div>
+      <p class="kicker reveal">NEWS</p>
+      <h2 class="h2 reveal">News</h2>
+      <!-- 要差替: お知らせ本文・日付 -->
+      <ul class="news stagger" style="margin-top:36px">
+        <li style="--i:0"><time datetime="2026-12-01">2026.12.01</time><a href="#">年末年始の保健師相談の受付時間について</a></li>
+        <li style="--i:1"><time datetime="2026-11-12">2026.11.12</time><a href="#">健診結果の読み取りが、腎機能・肝機能の項目に対応しました</a></li>
+        <li style="--i:2"><time datetime="2026-10-20">2026.10.20</time><a href="#">法人向け「健康経営ダッシュボード」の提供を開始しました</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="kicker reveal">COMPANY</p>
+      <h2 class="h2 reveal">Company</h2>
+      <!-- 要差替: 会社情報はすべてサンプル -->
+      <table class="table reveal" style="margin-top:36px">
+        <tr><th>サービス名</th><td>MEGURI（めぐり）</td></tr>
+        <tr><th>運営会社</th><td>株式会社〇〇〇〇（要差替）</td></tr>
+        <tr><th>所在地</th><td>〒000-0000 東京都〇〇区〇〇 1-2-3（要差替）</td></tr>
+        <tr><th>設立</th><td>20XX年X月（要差替）</td></tr>
+        <tr><th>事業内容</th><td>健康管理アプリの開発・運営、法人向け健康経営支援</td></tr>
+        <tr><th>電話</th><td><a href="tel:0300000000">03-0000-0000</a>（平日 9:00–18:00）</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11. お問い合わせ（濃色反転） -->
+<section class="section-dark" id="contact">
+  <div class="inner contact">
+    <div>
+      <p class="kicker reveal">CONTACT</p>
+      <h2 class="h2 reveal">Start your<br>circulation.</h2>
+      <p class="h-sub reveal" style="color:#eef0ea">めぐりを、今日からはじめませんか。</p>
+      <p class="lead reveal">個人の方の無料体験、法人プランの資料請求・導入のご相談はこちらから。2営業日以内に担当者よりご連絡します。</p>
+      <p class="contact-tel reveal">お電話でのご相談（平日 9:00–18:00）<a href="tel:0300000000">03-0000-0000</a></p>
+    </div>
+    <!-- 要差替: 送信先。デモでは送信せず thanks.html へ遷移する。公開時は Formspree / Googleフォーム / 自社API 等に接続 -->
+    <form class="form reveal js-form" action="thanks.html" method="post" novalidate>
+      <fieldset class="field">
+        <legend>ご相談の種類<span class="req">必須</span></legend>
+        <div class="radios">
+          <label><input type="radio" name="type" value="personal" checked> 個人で使いたい</label>
+          <label><input type="radio" name="type" value="business"> 法人で導入したい</label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="f-name">お名前<span class="req">必須</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+        <p class="err" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">メールアドレス<span class="req">必須</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+        <p class="err" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-company">会社名・団体名（法人の方）</label>
+        <input id="f-company" name="company" type="text" autocomplete="organization">
+      </div>
+      <div class="field">
+        <label for="f-msg">ご相談内容</label>
+        <textarea id="f-msg" name="message" placeholder="例：従業員120名の会社です。健診後のフォローを仕組みにしたいです。"></textarea>
+      </div>
+      <div class="field">
+        <label class="agree"><input id="f-agree" type="checkbox" name="agree" required> <span><a href="#">プライバシーポリシー</a>に同意します</span></label>
+        <p class="err" aria-live="polite"></p>
+      </div>
+      <button class="btn" type="submit">送信する <span class="arrow" aria-hidden="true">→</span></button>
+      <p class="form-note">※デモサイトのため、入力内容は送信・保存されません。</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="inner">
+    <div>
+      <a class="logo" href="#top"><img src="images/logo-mark.svg" alt="" width="26" height="26">MEGURI</a>
+      <p class="desc">毎日の記録がめぐって、からだを守る。<br>健康管理サービス MEGURI（デモサイト）</p>
+    </div>
+    <div class="footer-links">
+      <div><b>Service</b><ul><li><a href="#concept">めぐりの考え方</a></li><li><a href="#service">できること</a></li><li><a href="#price">料金</a></li></ul></div>
+      <div><b>Support</b><ul><li><a href="#flow">はじめ方</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#contact">お問い合わせ</a></li></ul></div>
+      <div><b>Company</b><ul><li><a href="#company">運営会社</a></li><li><a href="#">プライバシーポリシー</a></li><li><a href="#">利用規約</a></li></ul></div>
+    </div>
+  </div>
+  <p class="copy">© 2026 MEGURI (sample). This is a demo site.</p>
+</footer>
+
+<div class="cta-fixed"><a class="btn" href="#contact">無料で相談する</a></div>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

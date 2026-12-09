@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 法人ダッシュボード：部署別の集計（個人は特定しない） -->
+  <rect x="58" y="30" width="284" height="180" rx="14" fill="#ffffff" stroke="#2f5d4f" stroke-width="2"/>
+  <path d="M58 58h284" stroke="#2f5d4f" stroke-opacity=".15" stroke-width="2"/>
+  <g fill="#2f5d4f" opacity=".3"><circle cx="76" cy="44" r="4"/><circle cx="90" cy="44" r="4"/><circle cx="104" cy="44" r="4"/></g>
+  <!-- 棒グラフ -->
+  <path d="M80 182h130" stroke="#2f5d4f" stroke-opacity=".2" stroke-width="1.5"/>
+  <rect x="88" y="128" width="18" height="54" rx="4" fill="#a9c0b3"/>
+  <rect x="116" y="104" width="18" height="78" rx="4" fill="#5f8a7a"/>
+  <rect x="144" y="118" width="18" height="64" rx="4" fill="#a9c0b3"/>
+  <rect x="172" y="86" width="18" height="96" rx="4" fill="#2f5d4f"/>
+  <path d="M84 116l30-18 28 10 32-28" stroke="#c9a27e" stroke-width="2" stroke-dasharray="2 5"/>
+  <!-- ドーナツ（受診率） -->
+  <circle cx="270" cy="112" r="34" stroke="#e1e9e4" stroke-width="12"/>
+  <path d="M270 78a34 34 0 1 1 -32 46" stroke="#2f5d4f" stroke-width="12"/>
+  <text x="270" y="117" font-family="Georgia,serif" font-size="15" fill="#2f5d4f" text-anchor="middle">86%</text>
+  <!-- 人のアイコン（匿名・集団） -->
+  <g stroke="#2f5d4f" stroke-width="1.8" fill="#f7f5ef">
+    <circle cx="246" cy="172" r="7"/><path d="M234 194c2-8 7-12 12-12s10 4 12 12"/>
+    <circle cx="270" cy="168" r="8"/><path d="M256 194c2-9 8-14 14-14s12 5 14 14"/>
+    <circle cx="294" cy="172" r="7"/><path d="M282 194c2-8 7-12 12-12s10 4 12 12"/>
+  </g>
+</svg>

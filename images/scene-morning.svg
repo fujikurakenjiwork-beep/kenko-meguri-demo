@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 朝：体重計 → スマートフォンへ自動記録 -->
+  <!-- 朝日 -->
+  <circle cx="318" cy="58" r="26" fill="#f1e6d3"/>
+  <path d="M318 20v8M318 88v8M280 58h8M348 58h8M291 31l6 6M339 79l6 6M345 31l-6 6M297 79l-6 6" stroke="#d9c6a6" stroke-width="2"/>
+  <!-- 床 -->
+  <path d="M40 210h320" stroke="#2f5d4f" stroke-opacity=".18" stroke-width="2"/>
+  <!-- 体重計 -->
+  <rect x="62" y="176" width="128" height="30" rx="12" fill="#ffffff" stroke="#2f5d4f" stroke-width="2"/>
+  <rect x="104" y="184" width="44" height="14" rx="4" fill="#e7eee9" stroke="#2f5d4f" stroke-width="1.5"/>
+  <text x="126" y="195" font-family="Georgia,serif" font-size="10" fill="#2f5d4f" text-anchor="middle">62.4</text>
+  <!-- 足 -->
+  <path d="M92 176c-2-10 2-18 10-18s10 8 8 18M142 176c-2-10 2-18 10-18s10 8 8 18" stroke="#2f5d4f" stroke-width="2" fill="#f7f5ef"/>
+  <!-- 同期の弧 -->
+  <path d="M176 160c20-46 62-64 104-52" stroke="#5f8a7a" stroke-width="2" stroke-dasharray="3 7"/>
+  <path d="M272 100l9 8-11 4" stroke="#5f8a7a" stroke-width="2"/>
+  <!-- スマートフォン -->
+  <rect x="262" y="104" width="64" height="104" rx="12" fill="#ffffff" stroke="#2f5d4f" stroke-width="2"/>
+  <circle cx="294" cy="138" r="18" stroke="#e1e9e4" stroke-width="5"/>
+  <path d="M294 120a18 18 0 1 1 -17 12" stroke="#2f5d4f" stroke-width="5"/>
+  <rect x="274" y="166" width="40" height="5" rx="2.5" fill="#a9c0b3"/>
+  <rect x="274" y="177" width="28" height="5" rx="2.5" fill="#e1e9e4"/>
+  <circle cx="314" cy="116" r="7" fill="#2f5d4f"/>
+  <path d="M311 116l2 2 4-4" stroke="#ffffff" stroke-width="1.6"/>
+</svg>

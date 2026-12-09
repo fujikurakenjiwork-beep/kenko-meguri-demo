@@ -1,0 +1,81 @@
+(function(){
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  /* ローディング：文字分解 → 1.2秒以内に必ず開ける */
+  var split = document.querySelector('.js-split');
+  if (split) {
+    var t = split.textContent.trim(); split.textContent = '';
+    t.split('').forEach(function(ch, i){ var s=document.createElement('span'); s.textContent=ch; s.style.setProperty('--i', i); split.appendChild(s); });
+  }
+  var loading = document.getElementById('loading');
+  function openSite(){ if(loading) loading.classList.add('is-done'); root.classList.add('is-ready'); }
+  if (!loading || reduce) openSite(); else setTimeout(openSite, 1100);
+  setTimeout(openSite, 1200); /* 保険 */
+
+  /* IntersectionObserver 1本で reveal / stagger / count-up を束ねる */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      if (e.target.classList.contains('js-count-up')) countUp(e.target);
+      io.unobserve(e.target);
+    });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.12});
+  document.querySelectorAll('.reveal,.stagger,.js-count-up').forEach(function(el){ io.observe(el); });
+
+  function fmt(n, dec){ return n.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function countUp(el){
+    var to = parseFloat(el.dataset.to||'0'), dur = 1600, start=null, dec = (String(el.dataset.to).split('.')[1]||'').length;
+    if (reduce){ el.textContent = fmt(to, dec); return; }
+    function step(ts){ if(!start) start=ts; var p=Math.min((ts-start)/dur,1); var e=1-Math.pow(1-p,3);
+      el.textContent = fmt(to*e, dec); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+
+  /* モバイルメニュー */
+  var menuBtn = document.querySelector('.js-menu');
+  function setMenu(open){
+    document.body.classList.toggle('menu-open', open);
+    if (menuBtn){ menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); }
+  }
+  if (menuBtn) menuBtn.addEventListener('click', function(){ setMenu(!document.body.classList.contains('menu-open')); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+
+  /* アンカー：固定ヘッダー分ずらす＋メニューを閉じる */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(ev){
+    var id=a.getAttribute('href'); if(id.length<2) return; var el=document.querySelector(id); if(!el) return;
+    ev.preventDefault(); setMenu(false);
+    var y=el.getBoundingClientRect().top+scrollY-(id==='#top'?0:64); scrollTo({top:y, behavior: reduce?'auto':'smooth'}); }); });
+
+  /* スマホ固定CTA：KVを過ぎたら出し、問い合わせ欄では隠す */
+  var cta = document.querySelector('.cta-fixed'), kv = document.querySelector('.kv'), contact = document.getElementById('contact');
+  if (cta && kv && contact) {
+    var vis = {kv:true, contact:false};
+    var o2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.target===kv) vis.kv=e.isIntersecting; if(e.target===contact) vis.contact=e.isIntersecting; });
+      cta.classList.toggle('is-show', !vis.kv && !vis.contact);
+    }, {threshold:0});
+    o2.observe(kv); o2.observe(contact);
+  }
+
+  /* フォーム：簡易バリデーション → thanks.html（デモのため送信しない／要差替） */
+  var form = document.querySelector('.js-form');
+  if (form) {
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var ok = true;
+      function check(input, msg){
+        var field = input.closest('.field'), err = field.querySelector('.err'), bad = msg !== '';
+        field.classList.toggle('is-error', bad); if (err) err.textContent = msg;
+        input.setAttribute('aria-invalid', bad); if (bad && ok){ ok=false; input.focus(); }
+      }
+      var name = form.querySelector('#f-name'), email = form.querySelector('#f-email'), agree = form.querySelector('#f-agree');
+      check(name, name.value.trim() ? '' : 'お名前を入力してください');
+      check(email, !email.value.trim() ? 'メールアドレスを入力してください' : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'メールアドレスの形式を確認してください'));
+      check(agree, agree.checked ? '' : 'プライバシーポリシーへの同意が必要です');
+      if (ok) location.href = 'thanks.html';
+    });
+  }
+})();
