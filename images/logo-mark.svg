@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <!-- MEGURI ロゴマーク（サンプル・要差替）：めぐる輪と一枚の葉 -->
-  <circle cx="16" cy="16" r="12.5" stroke="#a9c0b3" stroke-width="2"/>
-  <path d="M16 3.5a12.5 12.5 0 0 1 12.5 12.5" stroke="#2f5d4f" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="28.5" cy="16" r="2.2" fill="#2f5d4f"/>
-  <path d="M11 20.5c0-5 3.5-8.5 9.5-9-.3 6-3.8 9.5-9 9.5" fill="#2f5d4f" opacity=".85"/>
-  <path d="M11 21l5.5-5.5" stroke="#f7f5ef" stroke-width="1" stroke-linecap="round"/>
-</svg>
