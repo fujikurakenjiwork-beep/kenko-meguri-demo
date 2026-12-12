@@ -19,25 +19,32 @@
     setTimeout(openSite, 1200); /* 保険 */
   }
 
-  /* オープニング映像：入口の1回だけ。再生できない・読み込みが遅いときは待たせずにサイトを開く */
+  /* オープニング映像：入口の1回だけ。<head> で読み込み始めた動画（window.__introVideo）が
+     そろってから再生するので途中で止まらない。読み込みが遅い・再生できないときは待たせずにサイトを開く */
   function runIntro(){
-    var v = intro.querySelector('video'), done = false, started = false;
+    var v = intro.querySelector('video'), done = false, url = null;
     try { sessionStorage.setItem('kk-intro-seen', '1'); } catch(e) {}
     function finish(){
       if (done) return; done = true;
+      clearTimeout(giveUp);
       intro.classList.add('is-leaving');
       setTimeout(openSite, 450);
-      setTimeout(function(){ intro.remove(); root.classList.remove('has-intro'); }, 1500);
+      setTimeout(function(){ intro.remove(); root.classList.remove('has-intro'); if (url) URL.revokeObjectURL(url); }, 1500);
     }
-    v.addEventListener('playing', function(){ started = true; intro.classList.add('is-playing'); });
+    var giveUp = setTimeout(finish, 7000); /* 7秒以内に始まらなければサイトを開く */
+    v.addEventListener('playing', function(){
+      clearTimeout(giveUp); intro.classList.add('is-playing');
+      setTimeout(finish, 8000); /* 保険（映像は約5秒） */
+    }, {once:true});
     v.addEventListener('ended', finish);
     v.addEventListener('error', finish);
     intro.querySelector('.intro-skip').addEventListener('click', finish);
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape') finish(); });
-    v.src = v.dataset.src;
-    var p = v.play(); if (p && p.catch) p.catch(finish);
-    setTimeout(function(){ if (!started) finish(); }, 3500); /* 回線が遅く始まらない場合 */
-    setTimeout(finish, 9000); /* 保険 */
+    (window.__introVideo || Promise.reject()).then(function(blob){
+      if (done) return;
+      url = URL.createObjectURL(blob); v.src = url;
+      var p = v.play(); if (p && p.catch) p.catch(finish);
+    }).catch(finish);
   }
 
   /* IntersectionObserver 1本で reveal / stagger / count-up を束ねる */

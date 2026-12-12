@@ -19,12 +19,13 @@
 <meta property="og:url" content="https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/">
 <link rel="icon" href="images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="images/favicon.png">
+<!-- オープニング映像は「サイトに入った最初の1回だけ」。同じタブで再読み込み・ページ移動して戻っても再生しない（sessionStorage で判定）。動きを減らす設定の人には出さない。
+     途中で止まらないよう、ページを開いた瞬間に動画を丸ごと読み込み始める（CSSやフォントより先） -->
+<script>try{if(!sessionStorage.getItem('kk-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('has-intro');window.__introVideo=fetch('movies/intro-cinematic-logo.mp4').then(function(r){if(!r.ok)throw new Error(r.status);return r.blob()});window.__introVideo.catch(function(){})}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261212a">
-<!-- オープニング映像は「サイトに入った最初の1回だけ」。同じタブで再読み込み・ページ移動して戻っても再生しない（sessionStorage で判定）。動きを減らす設定の人には出さない -->
-<script>try{if(!sessionStorage.getItem('kk-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('has-intro')}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css?v=20261212b">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -75,6 +76,7 @@
   <div class="intro-stage">
     <div class="intro-frame">
       <video class="intro-video" data-src="movies/intro-cinematic-logo.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+      <span class="intro-wait" aria-hidden="true"></span>
       <p class="intro-caption">建設業の健康経営プロジェクト</p>
     </div>
   </div>
@@ -701,6 +703,6 @@
 
 <div class="cta-fixed"><a class="btn" href="#contact">無料で相談する</a></div>
 
-<script src="assets/main.js?v=20261212a"></script>
+<script src="assets/main.js?v=20261212b"></script>
 </body>
 </html>

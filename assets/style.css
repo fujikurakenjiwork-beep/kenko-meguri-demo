@@ -652,3 +652,8 @@ html.has-intro #loading{display:none}
 #intro.is-playing .intro-bar{animation:introBar 5.1s linear forwards}
 @keyframes introBar{to{transform:scaleX(1)}}
 #intro.is-leaving .intro-skip,#intro.is-leaving .intro-bar{opacity:0}
+/* 読み込み待ちの間：中央に心拍の線のような光が静かに明滅（映像の1コマ目へ自然につながる） */
+.intro-wait{position:absolute;left:30%;right:30%;top:50%;height:1px;margin-top:-.5px;background:#7ff7ec;
+  box-shadow:0 0 10px 1px rgba(95,243,230,.6);opacity:.15;animation:introWait 1600ms ease-in-out infinite alternate}
+@keyframes introWait{to{opacity:.7;left:18%;right:18%}}
+#intro.is-playing .intro-wait,#intro.is-leaving .intro-wait{animation:none;opacity:0;transition:opacity 300ms ease}
