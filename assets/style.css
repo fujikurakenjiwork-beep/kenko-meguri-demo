@@ -661,3 +661,40 @@ html.has-intro #loading{display:none}
 .intro-pct{position:absolute;left:0;right:0;top:calc(50% + 18px);text-align:center;font:500 11px/1 var(--font-body);
   letter-spacing:.3em;padding-left:.3em;color:rgba(214,255,250,.6);font-variant-numeric:tabular-nums}
 #intro.is-playing .intro-wait,#intro.is-leaving .intro-wait,#intro.is-playing .intro-pct,#intro.is-leaving .intro-pct{animation:none;opacity:0;transition:opacity 300ms ease}
+
+/* =========================================================
+   25. CM（FV直下）— 16:9 のガラス縁フレーム。音声ボタンは右下、ラベルは左上
+   ========================================================= */
+.cm-section{padding:clamp(12px,2.4vw,32px) var(--gutter) clamp(8px,2vw,24px)}
+.cm-frame{position:relative;margin:0 auto;max-width:1120px;aspect-ratio:16/9;border-radius:clamp(14px,2vw,26px);overflow:hidden;background:#0c1d18;
+  box-shadow:0 2px 4px rgba(var(--dark-rgb),.06),0 30px 60px -30px rgba(var(--dark-rgb),.5),0 90px 120px -80px rgba(var(--dark-rgb),.55)}
+.cm-frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.28))}
+.cm-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cm-label{position:absolute;z-index:1;left:clamp(12px,2vw,24px);top:clamp(12px,2vw,22px);display:flex;align-items:center;gap:8px;margin:0;
+  padding:8px 13px;border-radius:999px;background:rgba(8,22,18,.55);color:#fff;font:700 12px/1 var(--font-body);letter-spacing:.16em}
+.cm-dot{width:7px;height:7px;border-radius:50%;background:#e5484d}
+.cm-frame.is-playing .cm-dot{animation:cmDot 1.6s ease-in-out infinite}
+@keyframes cmDot{50%{opacity:.25}}
+.cm-sound{position:absolute;z-index:1;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,22px);display:flex;align-items:center;gap:8px;
+  min-height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(8,22,18,.6);color:#fff;
+  font:700 13px/1 var(--font-body);letter-spacing:.1em;cursor:pointer;
+  transition:background 300ms ease,border-color 300ms ease,translate 300ms ease}
+.cm-sound:hover{background:rgba(8,22,18,.8);border-color:#fff;translate:0 -1px}
+.cm-sound:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.cm-sound svg{width:20px;height:20px;flex:none}
+.cm-sound .ico-on{display:none}
+.cm-frame.is-sound .cm-sound .ico-on{display:block}
+.cm-frame.is-sound .cm-sound .ico-off{display:none}
+.cm-frame.is-sound .cm-sound{background:var(--accent);border-color:rgba(255,255,255,.55)}
+/* 消音中は、押せることがわかるよう輪がゆっくり広がる */
+.cm-frame:not(.is-sound) .cm-sound{animation:cmHint 2.6s ease-out infinite}
+@keyframes cmHint{0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}70%,100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+/* タブレット以下：余白を詰め、フレームを画面幅いっぱい近くまで */
+@media (max-width:767px){
+  .cm-section{padding-left:12px;padding-right:12px}
+  .cm-label{padding:6px 10px;font-size:11px;letter-spacing:.12em}
+  .cm-sound{min-height:40px;padding:0 14px 0 11px;font-size:12px}
+  .cm-sound svg{width:18px;height:18px}
+}
+@media (prefers-reduced-motion:reduce){.cm-sound,.cm-dot{animation:none!important}}

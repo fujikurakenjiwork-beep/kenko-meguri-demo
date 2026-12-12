@@ -173,6 +173,46 @@
     }
   }
 
+  /* CM（FV直下）：ループ再生。オープニング映像が終わってから読み込み始め（回線の取り合いを避ける）、
+     画面に入ったら再生・外れたら一時停止。最初は消音（ブラウザが音声付き自動再生を止めるため）、ボタンで音声オン／オフ */
+  var cm = document.querySelector('.js-cm');
+  if (cm) {
+    var cmFrame = cm.closest('.cm-frame'), cmBtn = cmFrame.querySelector('.js-cm-sound'), cmText = cmBtn.querySelector('.cm-sound-text');
+    var cmLoaded = false, cmVisible = false;
+    var cmLoad = function(){
+      if (cmLoaded) return; cmLoaded = true;
+      cm.src = window.innerWidth < 768 ? cm.dataset.srcSm : cm.dataset.srcLg;
+    };
+    var setSound = function(on){
+      cm.muted = !on;
+      cmFrame.classList.toggle('is-sound', on);
+      cmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      cmBtn.setAttribute('aria-label', on ? '音声をオフにする' : '音声をオンにする');
+      cmText.textContent = on ? '音声オフ' : '音声オン';
+    };
+    var cmPlay = function(){
+      var p = cm.play();
+      if (p && p.catch) p.catch(function(){ if (!cm.muted){ setSound(false); cm.play().catch(function(){}); } });
+    };
+    cmBtn.addEventListener('click', function(){ cmLoad(); setSound(cm.muted); cmPlay(); });
+    cm.addEventListener('playing', function(){ cmFrame.classList.add('is-playing'); });
+    cm.addEventListener('pause', function(){ cmFrame.classList.remove('is-playing'); });
+    var cmStart = function(){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          cmVisible = e.isIntersecting;
+          if (cmVisible) { cmLoad(); if (!reduce || !cm.muted) cmPlay(); }
+          else cm.pause();
+        });
+      }, {threshold:.3}).observe(cm);
+    };
+    if (root.classList.contains('is-ready')) cmStart();
+    else {
+      var cmMo = new MutationObserver(function(){ if (root.classList.contains('is-ready')) { cmMo.disconnect(); cmStart(); } });
+      cmMo.observe(root, {attributes:true, attributeFilter:['class']});
+    }
+  }
+
   /* フォーム：簡易バリデーション → thanks.html（デモのため送信しない／要差替） */
   var form = document.querySelector('.js-form');
   if (form) {

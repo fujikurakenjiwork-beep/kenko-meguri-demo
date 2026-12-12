@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261212e">
+<link rel="stylesheet" href="assets/style.css?v=20261212g">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -148,6 +148,24 @@
         <img src="images/photo/banner-sharoushi.jpg" alt="健康経営 社労士提携 ― 健康と働きやすい職場づくりを専門家と連携してサポート" width="1600" height="900" fetchpriority="high">
       </figure>
     </div>
+  </div>
+</section>
+
+<!-- 2.1 CM（FV直下）：ループ再生。最初は消音で自動再生し、ボタンで音声オン／オフ。
+     画面幅で動画を出し分け（スマホ 960×540／それ以外 1280×720）。画面に入ったら読み込み・再生、外れたら一時停止 -->
+<section class="cm-section" id="cm" aria-label="健康経営 CM">
+  <div class="inner">
+    <figure class="cm-frame reveal">
+      <video class="cm-video js-cm" muted loop playsinline preload="none"
+        data-src-sm="movies/cm-caster-540.mp4?v=20261212f" data-src-lg="movies/cm-caster-720.mp4?v=20261212f"
+        aria-label="健康経営のCM。キャスターが健康経営プロジェクトを紹介する15秒の映像"></video>
+      <figcaption class="cm-label"><span class="cm-dot" aria-hidden="true"></span>健康経営 CM</figcaption>
+      <button class="cm-sound js-cm-sound" type="button" aria-pressed="false" aria-label="音声をオンにする">
+        <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+        <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+        <span class="cm-sound-text">音声オン</span>
+      </button>
+    </figure>
   </div>
 </section>
 
@@ -704,6 +722,6 @@
 
 <div class="cta-fixed"><a class="btn" href="#contact">無料で相談する</a></div>
 
-<script src="assets/main.js?v=20261212e"></script>
+<script src="assets/main.js?v=20261212f"></script>
 </body>
 </html>
