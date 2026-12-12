@@ -24,16 +24,25 @@
   function runIntro(){
     var v = intro.querySelector('video'), done = false, url = null;
     try { sessionStorage.setItem('kk-intro-seen', '1'); } catch(e) {}
+    var line = intro.querySelector('.intro-wait'), pct = intro.querySelector('.intro-pct');
     function finish(){
       if (done) return; done = true;
-      clearTimeout(giveUp);
+      clearInterval(watch);
       intro.classList.add('is-leaving');
       setTimeout(openSite, 450);
       setTimeout(function(){ intro.remove(); root.classList.remove('has-intro'); if (url) URL.revokeObjectURL(url); }, 1500);
     }
-    var giveUp = setTimeout(finish, 7000); /* 7秒以内に始まらなければサイトを開く */
+    /* 読み込みの進み具合を線と％で見せる。読み込みが進んでいる間は待ち、
+       5秒間まったく進まない・全体で25秒を超えたときだけ、あきらめてサイトを開く */
+    var t0 = Date.now();
+    var watch = setInterval(function(){
+      var p = Math.min(1, window.__introProg || 0);
+      if (line) line.style.setProperty('--p', Math.max(.02, p).toFixed(3));
+      if (pct) pct.textContent = '読み込み中 ' + Math.round(p * 100) + '%';
+      if (Date.now() - (window.__introTick || t0) > 5000 || Date.now() - t0 > 25000) finish();
+    }, 200);
     v.addEventListener('playing', function(){
-      clearTimeout(giveUp); intro.classList.add('is-playing');
+      clearInterval(watch); intro.classList.add('is-playing');
       setTimeout(finish, 8000); /* 保険（映像は約5秒） */
     }, {once:true});
     v.addEventListener('ended', finish);

@@ -21,11 +21,11 @@
 <link rel="apple-touch-icon" href="images/favicon.png">
 <!-- オープニング映像は「サイトに入った最初の1回だけ」。同じタブで再読み込み・ページ移動して戻っても再生しない（sessionStorage で判定）。動きを減らす設定の人には出さない。
      途中で止まらないよう、ページを開いた瞬間に動画を丸ごと読み込み始める（CSSやフォントより先） -->
-<script>try{if(!sessionStorage.getItem('kk-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('has-intro');window.__introVideo=fetch('movies/intro-cinematic-logo.mp4?v=20261212c').then(function(r){if(!r.ok)throw new Error(r.status);return r.blob()});window.__introVideo.catch(function(){})}}catch(e){}</script>
+<script>try{if(!sessionStorage.getItem('kk-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('has-intro');window.__introProg=0;window.__introTick=Date.now();window.__introVideo=fetch('movies/intro-cinematic-logo.mp4?v=20261212d').then(function(r){if(!r.ok)throw new Error(r.status);var total=+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader||!total){window.__introTick=Date.now()+20000;return r.blob()}var rd=r.body.getReader(),parts=[],got=0;return(function pump(){return rd.read().then(function(x){if(x.done)return new Blob(parts,{type:'video/mp4'});parts.push(x.value);got+=x.value.length;window.__introProg=got/total;window.__introTick=Date.now();return pump()})})()});window.__introVideo.catch(function(){})}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261212c">
+<link rel="stylesheet" href="assets/style.css?v=20261212d">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -75,8 +75,9 @@
 <div id="intro" aria-label="オープニング映像">
   <div class="intro-stage">
     <div class="intro-frame">
-      <video class="intro-video" data-src="movies/intro-cinematic-logo.mp4?v=20261212c" muted playsinline preload="none" aria-hidden="true"></video>
+      <video class="intro-video" data-src="movies/intro-cinematic-logo.mp4?v=20261212d" muted playsinline preload="none" aria-hidden="true"></video>
       <span class="intro-wait" aria-hidden="true"></span>
+      <span class="intro-pct" aria-hidden="true">読み込み中</span>
       <p class="intro-caption">建設業の健康経営プロジェクト</p>
     </div>
   </div>
@@ -703,6 +704,6 @@
 
 <div class="cta-fixed"><a class="btn" href="#contact">無料で相談する</a></div>
 
-<script src="assets/main.js?v=20261212c"></script>
+<script src="assets/main.js?v=20261212d"></script>
 </body>
 </html>

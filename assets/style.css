@@ -653,7 +653,11 @@ html.has-intro #loading{display:none}
 @keyframes introBar{to{transform:scaleX(1)}}
 #intro.is-leaving .intro-skip,#intro.is-leaving .intro-bar{opacity:0}
 /* 読み込み待ちの間：中央に心拍の線のような光が静かに明滅（映像の1コマ目へ自然につながる） */
-.intro-wait{position:absolute;left:30%;right:30%;top:50%;height:1px;margin-top:-.5px;background:#7ff7ec;
-  box-shadow:0 0 10px 1px rgba(95,243,230,.6);opacity:.15;animation:introWait 1600ms ease-in-out infinite alternate}
-@keyframes introWait{to{opacity:.7;left:18%;right:18%}}
-#intro.is-playing .intro-wait,#intro.is-leaving .intro-wait{animation:none;opacity:0;transition:opacity 300ms ease}
+/* 読み込み中：中央の光の線が読み込み量に合わせて左右へ伸び、下に％を表示（映像の1コマ目の心拍の線へつながる） */
+.intro-wait{position:absolute;left:20%;right:20%;top:50%;height:1px;margin-top:-.5px;background:#7ff7ec;
+  box-shadow:0 0 10px 1px rgba(95,243,230,.6);transform:scaleX(var(--p,.02));transition:transform 400ms cubic-bezier(.22,1,.36,1);
+  animation:introWait 1400ms ease-in-out infinite alternate}
+@keyframes introWait{from{opacity:.35}to{opacity:.9}}
+.intro-pct{position:absolute;left:0;right:0;top:calc(50% + 18px);text-align:center;font:500 11px/1 var(--font-body);
+  letter-spacing:.3em;padding-left:.3em;color:rgba(214,255,250,.6);font-variant-numeric:tabular-nums}
+#intro.is-playing .intro-wait,#intro.is-leaving .intro-wait,#intro.is-playing .intro-pct,#intro.is-leaving .intro-pct{animation:none;opacity:0;transition:opacity 300ms ease}
