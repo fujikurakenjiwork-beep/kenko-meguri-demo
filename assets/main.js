@@ -35,7 +35,10 @@
     /* 読み込みの進み具合を線と％で見せる。読み込みが進んでいる間は待ち、
        5秒間まったく進まない・全体で25秒を超えたときだけ、あきらめてサイトを開く */
     var t0 = Date.now();
+    /* 別タブで開かれた場合はブラウザが再生を保留するので、画面に出た時点から数え直す */
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden && !done){ t0 = Date.now(); window.__introTick = Math.max(window.__introTick || 0, t0); } });
     var watch = setInterval(function(){
+      if (document.hidden) return;
       var p = Math.min(1, window.__introProg || 0);
       if (line) line.style.setProperty('--p', Math.max(.02, p).toFixed(3));
       if (pct) pct.textContent = '読み込み中 ' + Math.round(p * 100) + '%';
