@@ -21,11 +21,11 @@
 <link rel="apple-touch-icon" href="images/favicon.png">
 <!-- オープニング映像は「サイトに入った最初の1回だけ」。同じタブで再読み込み・ページ移動して戻っても再生しない（sessionStorage で判定）。動きを減らす設定の人には出さない。
      途中で止まらないよう、ページを開いた瞬間に動画を丸ごと読み込み始める（CSSやフォントより先） -->
-<script>try{if(!sessionStorage.getItem('kk-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('has-intro');window.__introProg=0;window.__introTick=Date.now();window.__introVideo=fetch('movies/intro-cinematic-logo.mp4?v=20261212e').then(function(r){if(!r.ok)throw new Error(r.status);var total=+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader||!total){window.__introTick=Date.now()+20000;return r.blob()}var rd=r.body.getReader(),parts=[],got=0;return(function pump(){return rd.read().then(function(x){if(x.done)return new Blob(parts,{type:'video/mp4'});parts.push(x.value);got+=x.value.length;window.__introProg=got/total;window.__introTick=Date.now();return pump()})})()});window.__introVideo.catch(function(){})}}catch(e){}</script>
+<script>try{if(!sessionStorage.getItem('kk-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('has-intro');window.__introProg=0;window.__introTick=Date.now();var t0=Date.now();window.__introVideo=fetch('movies/intro-cinematic-logo.mp4?v=20261212e').then(function(r){if(!r.ok)throw new Error(r.status);var total=+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader||!total){window.__introTick=Date.now()+20000;return r.blob()}var rd=r.body.getReader(),parts=[],got=0;return(function pump(){return rd.read().then(function(x){if(x.done){var sec=(Date.now()-t0)/1000;if(sec>.3)window.__netMbps=got*8/1e6/sec;return new Blob(parts,{type:'video/mp4'})}parts.push(x.value);got+=x.value.length;window.__introProg=got/total;window.__introTick=Date.now();return pump()})})()});window.__introVideo.catch(function(){})}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261212g">
+<link rel="stylesheet" href="assets/style.css?v=20261212h">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -152,13 +152,16 @@
 </section>
 
 <!-- 2.1 CM（FV直下）：ループ再生。最初は消音で自動再生し、ボタンで音声オン／オフ。
-     画面幅で動画を出し分け（スマホ 960×540／それ以外 1280×720）。画面に入ったら読み込み・再生、外れたら一時停止 -->
+     画質は3段階（640×360 / 960×540 / 1280×720）。画面幅と回線の速さで選び、再生が止まったら自動で1段軽い画質へ切り替える。
+     画面に入ったら読み込み・再生、外れたら一時停止 -->
 <section class="cm-section" id="cm" aria-label="健康経営 CM">
   <div class="inner">
     <figure class="cm-frame reveal">
       <video class="cm-video js-cm" muted loop playsinline preload="none"
-        data-src-sm="movies/cm-caster-540.mp4?v=20261212f" data-src-lg="movies/cm-caster-720.mp4?v=20261212f"
+        data-src-0="movies/cm-caster-360.mp4?v=20261212h" data-src-1="movies/cm-caster-540.mp4?v=20261212f" data-src-2="movies/cm-caster-720.mp4?v=20261212f"
+        data-poster-sm="images/photo/cm-poster-sm.jpg" data-poster-lg="images/photo/cm-poster.jpg"
         aria-label="健康経営のCM。キャスターが健康経営プロジェクトを紹介する15秒の映像"></video>
+      <div class="cm-loading" aria-hidden="true"><span class="cm-spin"></span><span class="cm-loading-text">読み込み中</span></div>
       <figcaption class="cm-label"><span class="cm-dot" aria-hidden="true"></span>健康経営 CM</figcaption>
       <button class="cm-sound js-cm-sound" type="button" aria-pressed="false" aria-label="音声をオンにする">
         <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
@@ -722,6 +725,6 @@
 
 <div class="cta-fixed"><a class="btn" href="#contact">無料で相談する</a></div>
 
-<script src="assets/main.js?v=20261212f"></script>
+<script src="assets/main.js?v=20261212j"></script>
 </body>
 </html>

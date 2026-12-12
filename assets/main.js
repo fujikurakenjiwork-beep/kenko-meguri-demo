@@ -178,10 +178,39 @@
   var cm = document.querySelector('.js-cm');
   if (cm) {
     var cmFrame = cm.closest('.cm-frame'), cmBtn = cmFrame.querySelector('.js-cm-sound'), cmText = cmBtn.querySelector('.cm-sound-text');
-    var cmLoaded = false, cmVisible = false;
+    var cmLoaded = false, cmVisible = false, cmTier = 2, cmStall = null;
+    var cmSrc = [0, 1, 2].map(function(i){ return cm.getAttribute('data-src-' + i); });
+
+    /* 画質の選び方（0=360p / 1=540p / 2=720p）
+       ① 画面幅：768px未満は 540p、それ以上は 720p
+       ② 回線：オープニング映像の読み込み速度（Mbps）とブラウザの回線情報で下げる（1.5Mbps未満→360p、3Mbps未満→540p まで）
+       ③ このタブで一度軽い画質に落ちていたら、それより上げない */
+    var pickTier = function(){
+      var t = window.innerWidth < 768 ? 1 : 2, c = navigator.connection || {}, ss = window.sessionStorage;
+      var mbps = window.__netMbps;
+      try { if (mbps) ss.setItem('kk-net-mbps', mbps.toFixed(2)); else mbps = parseFloat(ss.getItem('kk-net-mbps')) || 0; } catch(e) {}
+      if (!mbps && typeof c.downlink === 'number' && c.downlink > 0) mbps = c.downlink;
+      if (c.saveData || /2g|3g/.test(c.effectiveType || '')) t = 0;
+      else if (mbps) { if (mbps < 1.5) t = 0; else if (mbps < 3) t = Math.min(t, 1); }
+      try { var saved = ss.getItem('kk-cm-tier'); if (saved !== null) t = Math.min(t, +saved); } catch(e) {}
+      return t;
+    };
+    var setLoading = function(on){ cmFrame.classList.toggle('is-loading', on); };
+    /* 再生が止まって読み込み待ちが続いたら、1段軽い画質へ（続きの位置から） */
+    var armStall = function(ms){
+      clearTimeout(cmStall);
+      cmStall = setTimeout(function(){
+        if (!cmVisible || cm.readyState >= 3 || cmTier === 0) return;
+        var at = cm.currentTime;
+        cmTier--; try { sessionStorage.setItem('kk-cm-tier', cmTier); } catch(e) {}
+        cm.src = cmSrc[cmTier];
+        cm.addEventListener('loadedmetadata', function(){ try { if (at > 0) cm.currentTime = at; } catch(e) {} }, {once:true});
+        cmPlay(); armStall(4000);
+      }, ms);
+    };
     var cmLoad = function(){
       if (cmLoaded) return; cmLoaded = true;
-      cm.src = window.innerWidth < 768 ? cm.dataset.srcSm : cm.dataset.srcLg;
+      cm.src = cmSrc[cmTier];
     };
     var setSound = function(on){
       cm.muted = !on;
@@ -191,13 +220,26 @@
       cmText.textContent = on ? '音声オフ' : '音声オン';
     };
     var cmPlay = function(){
+      if (cm.readyState < 3) { setLoading(true); armStall(4000); }
       var p = cm.play();
       if (p && p.catch) p.catch(function(){ if (!cm.muted){ setSound(false); cm.play().catch(function(){}); } });
     };
     cmBtn.addEventListener('click', function(){ cmLoad(); setSound(cm.muted); cmPlay(); });
-    cm.addEventListener('playing', function(){ cmFrame.classList.add('is-playing'); });
-    cm.addEventListener('pause', function(){ cmFrame.classList.remove('is-playing'); });
+    cm.addEventListener('playing', function(){ clearTimeout(cmStall); setLoading(false); cmFrame.classList.add('is-playing'); });
+    /* 途中で止まったら：2.5秒続けば軽い画質へ。12秒以内に2回止まったら、待たずにすぐ軽い画質へ */
+    var lastWait = 0;
+    cm.addEventListener('waiting', function(){
+      if (cm.paused) return;
+      var now = Date.now();
+      setLoading(true); armStall(now - lastWait < 12000 ? 700 : 2500);
+      lastWait = now;
+    });
+    cm.addEventListener('emptied', function(){ lastWait = 0; });
+    cm.addEventListener('pause', function(){ clearTimeout(cmStall); setLoading(false); cmFrame.classList.remove('is-playing'); });
     var cmStart = function(){
+      cmTier = pickTier();
+      cm.poster = cmTier < 2 ? cm.dataset.posterSm : cm.dataset.posterLg;
+      cmFrame.dataset.tier = ['360p', '540p', '720p'][cmTier];
       new IntersectionObserver(function(es){
         es.forEach(function(e){
           cmVisible = e.isIntersecting;
