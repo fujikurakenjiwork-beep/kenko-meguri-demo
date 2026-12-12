@@ -178,7 +178,8 @@
   var cm = document.querySelector('.js-cm');
   if (cm) {
     var cmFrame = cm.closest('.cm-frame'), cmBtn = cmFrame.querySelector('.js-cm-sound'), cmText = cmBtn.querySelector('.cm-sound-text');
-    var cmLoaded = false, cmVisible = false, cmTier = 2, cmStall = null;
+    var cmLoaded = false, cmVisible = false, cmTier = 2, cmStall = null, cmMbps = 0, cmBuffering = false;
+    var cmLoadText = cmFrame.querySelector('.cm-loading-text');
     var cmSrc = [0, 1, 2].map(function(i){ return cm.getAttribute('data-src-' + i); });
 
     /* 画質の選び方（0=360p / 1=540p / 2=720p）
@@ -190,17 +191,43 @@
       var mbps = window.__netMbps;
       try { if (mbps) ss.setItem('kk-net-mbps', mbps.toFixed(2)); else mbps = parseFloat(ss.getItem('kk-net-mbps')) || 0; } catch(e) {}
       if (!mbps && typeof c.downlink === 'number' && c.downlink > 0) mbps = c.downlink;
+      cmMbps = mbps || 0;
       if (c.saveData || /2g|3g/.test(c.effectiveType || '')) t = 0;
       else if (mbps) { if (mbps < 1.5) t = 0; else if (mbps < 3) t = Math.min(t, 1); }
       try { var saved = ss.getItem('kk-cm-tier'); if (saved !== null) t = Math.min(t, +saved); } catch(e) {}
       return t;
     };
     var setLoading = function(on){ cmFrame.classList.toggle('is-loading', on); };
-    /* 再生が止まって読み込み待ちが続いたら、1段軽い画質へ（続きの位置から） */
+    /* いちばん軽い画質でも止まるほど遅い回線：止まりながら流すより、いったん全部読み込んでから途切れずに流す */
+    var bufferAll = function(){
+      if (cmBuffering) return; cmBuffering = true;
+      var at = cm.currentTime;
+      cm.pause(); cm.removeAttribute('src'); cm.load(); /* 再生側の読み込みを止めて、回線を全部こちらに回す（その間は静止画） */
+      setLoading(true);
+      fetch(cmSrc[0]).then(function(r){
+        if (!r.ok) throw new Error(r.status);
+        var total = +r.headers.get('content-length') || 0;
+        if (!r.body || !r.body.getReader || !total) return r.blob();
+        var rd = r.body.getReader(), parts = [], got = 0;
+        return (function pump(){ return rd.read().then(function(x){
+          if (x.done) return new Blob(parts, {type:'video/mp4'});
+          parts.push(x.value); got += x.value.length;
+          cmLoadText.textContent = '読み込み中 ' + Math.round(got / total * 100) + '%';
+          return pump();
+        }); })();
+      }).then(function(blob){
+        cmTier = 0; cm.src = URL.createObjectURL(blob);
+        cm.addEventListener('loadedmetadata', function(){ try { if (at > 0) cm.currentTime = at; } catch(e) {} }, {once:true});
+        cmBuffering = false; cmLoadText.textContent = '読み込み中';
+        if (cmVisible) cmPlay(); else setLoading(false);
+      }).catch(function(){ cmBuffering = false; cmLoadText.textContent = '読み込み中'; setLoading(false); });
+    };
+    /* 再生が止まって読み込み待ちが続いたら、1段軽い画質へ（続きの位置から）。いちばん軽い画質でも止まるなら全部読み込む */
     var armStall = function(ms){
       clearTimeout(cmStall);
       cmStall = setTimeout(function(){
-        if (!cmVisible || cm.readyState >= 3 || cmTier === 0) return;
+        if (!cmVisible || cm.readyState >= 3) return;
+        if (cmTier === 0) { if (cm.src.indexOf('blob:') !== 0) bufferAll(); return; }
         var at = cm.currentTime;
         cmTier--; try { sessionStorage.setItem('kk-cm-tier', cmTier); } catch(e) {}
         cm.src = cmSrc[cmTier];
@@ -220,6 +247,9 @@
       cmText.textContent = on ? '音声オフ' : '音声オン';
     };
     var cmPlay = function(){
+      if (cmBuffering) { setLoading(true); return; }
+      /* 最初から 0.6Mbps 未満とわかっている回線では、はじめから全部読み込んでから流す */
+      if (cmTier === 0 && cmMbps && cmMbps < .6 && cm.src.indexOf('blob:') !== 0) { bufferAll(); return; }
       if (cm.readyState < 3) { setLoading(true); armStall(4000); }
       var p = cm.play();
       if (p && p.catch) p.catch(function(){ if (!cm.muted){ setSound(false); cm.play().catch(function(){}); } });
@@ -235,7 +265,7 @@
       lastWait = now;
     });
     cm.addEventListener('emptied', function(){ lastWait = 0; });
-    cm.addEventListener('pause', function(){ clearTimeout(cmStall); setLoading(false); cmFrame.classList.remove('is-playing'); });
+    cm.addEventListener('pause', function(){ clearTimeout(cmStall); if (!cmBuffering) setLoading(false); cmFrame.classList.remove('is-playing'); });
     var cmStart = function(){
       cmTier = pickTier();
       cm.poster = cmTier < 2 ? cm.dataset.posterSm : cm.dataset.posterLg;
