@@ -610,3 +610,45 @@ body{position:relative}
   .menu-btn span:nth-child(1){top:16px}.menu-btn span:nth-child(2){top:23px}
   .footer .sns{--sns-size:42px;--sns-gap:12px}
 }
+
+/* =========================================================
+   24. オープニング映像（入口の1回だけ）
+   黒幕2枚（上下）＋映像。終わると映像がわずかに寄りながら消え、
+   心拍の線のような光の継ぎ目から黒幕が上下に割れてサイトが現れる
+   ========================================================= */
+#intro{display:none}
+html.has-intro{overflow:hidden}
+html.has-intro #loading{display:none}
+.has-intro #intro{display:block;position:fixed;inset:0;z-index:300;color:#fff}
+#intro::before,#intro::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:#010101;
+  transition:transform 1050ms cubic-bezier(.76,0,.24,1) 320ms}
+#intro::before{top:0}
+#intro::after{bottom:0}
+#intro.is-leaving::before{transform:translateY(-100%)}
+#intro.is-leaving::after{transform:translateY(100%)}
+.intro-stage{position:absolute;inset:0;z-index:1;display:grid;place-items:center;overflow:hidden;
+  transition:opacity 520ms ease,transform 1100ms cubic-bezier(.22,1,.36,1)}
+#intro.is-leaving .intro-stage{opacity:0;transform:scale(1.06)}
+.intro-frame{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100vw,177.78vh);aspect-ratio:16/9}
+@media (orientation:portrait){.intro-frame{width:150vw}}
+.intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#010101}
+.intro-caption{position:absolute;left:0;right:0;top:63%;margin:0;text-align:center;
+  font-family:var(--font-display);font-weight:700;font-size:clamp(11px,1.3vw,17px);letter-spacing:.42em;padding-left:.42em;
+  color:rgba(214,255,250,.86);text-shadow:0 0 18px rgba(95,243,230,.45);opacity:0;translate:0 10px}
+#intro.is-playing .intro-caption{animation:introCaption 1100ms cubic-bezier(.22,1,.36,1) 3500ms forwards}
+@keyframes introCaption{to{opacity:1;translate:0 0}}
+@media (orientation:portrait){.intro-caption{font-size:clamp(11px,3.2vw,15px);letter-spacing:.3em;padding-left:.3em}}
+.intro-seam{position:absolute;left:0;right:0;top:50%;z-index:2;height:1px;margin-top:-.5px;background:#7ff7ec;
+  box-shadow:0 0 10px 1px rgba(95,243,230,.85),0 0 40px 4px rgba(95,243,230,.35);transform:scaleX(0);opacity:0;pointer-events:none}
+#intro.is-leaving .intro-seam{animation:introSeam 1300ms cubic-bezier(.22,1,.36,1) forwards}
+@keyframes introSeam{0%{transform:scaleX(0);opacity:1}35%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.intro-skip{position:absolute;z-index:3;right:clamp(16px,3vw,40px);bottom:clamp(20px,4vh,44px);
+  font:500 12px/1 var(--font-body);letter-spacing:.24em;color:rgba(255,255,255,.72);background:transparent;
+  border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:11px 18px 11px 20px;cursor:pointer;
+  transition:color 300ms ease,border-color 300ms ease,opacity 400ms ease}
+.intro-skip:hover,.intro-skip:focus-visible{color:#fff;border-color:rgba(127,247,236,.8)}
+.intro-bar{position:absolute;z-index:3;left:0;bottom:0;width:100%;height:2px;transform-origin:left;transform:scaleX(0);
+  background:linear-gradient(90deg,rgba(47,93,79,.9),#7ff7ec);transition:opacity 400ms ease}
+#intro.is-playing .intro-bar{animation:introBar 5.1s linear forwards}
+@keyframes introBar{to{transform:scaleX(1)}}
+#intro.is-leaving .intro-skip,#intro.is-leaving .intro-bar{opacity:0}

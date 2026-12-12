@@ -11,8 +11,34 @@
   }
   var loading = document.getElementById('loading');
   function openSite(){ if(loading) loading.classList.add('is-done'); root.classList.add('is-ready'); }
-  if (!loading || reduce) openSite(); else setTimeout(openSite, 1100);
-  setTimeout(openSite, 1200); /* 保険 */
+  var intro = document.getElementById('intro');
+  if (intro && root.classList.contains('has-intro')) runIntro();
+  else {
+    if (intro) intro.remove();
+    if (!loading || reduce) openSite(); else setTimeout(openSite, 1100);
+    setTimeout(openSite, 1200); /* 保険 */
+  }
+
+  /* オープニング映像：入口の1回だけ。再生できない・読み込みが遅いときは待たせずにサイトを開く */
+  function runIntro(){
+    var v = intro.querySelector('video'), done = false, started = false;
+    try { sessionStorage.setItem('kk-intro-seen', '1'); } catch(e) {}
+    function finish(){
+      if (done) return; done = true;
+      intro.classList.add('is-leaving');
+      setTimeout(openSite, 450);
+      setTimeout(function(){ intro.remove(); root.classList.remove('has-intro'); }, 1500);
+    }
+    v.addEventListener('playing', function(){ started = true; intro.classList.add('is-playing'); });
+    v.addEventListener('ended', finish);
+    v.addEventListener('error', finish);
+    intro.querySelector('.intro-skip').addEventListener('click', finish);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') finish(); });
+    v.src = v.dataset.src;
+    var p = v.play(); if (p && p.catch) p.catch(finish);
+    setTimeout(function(){ if (!started) finish(); }, 3500); /* 回線が遅く始まらない場合 */
+    setTimeout(finish, 9000); /* 保険 */
+  }
 
   /* IntersectionObserver 1本で reveal / stagger / count-up を束ねる */
   var io = new IntersectionObserver(function(entries){

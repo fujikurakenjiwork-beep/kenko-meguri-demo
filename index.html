@@ -22,7 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261209f">
+<link rel="stylesheet" href="assets/style.css?v=20261212a">
+<!-- オープニング映像は「サイトに入った最初の1回だけ」。同じタブで再読み込み・ページ移動して戻っても再生しない（sessionStorage で判定）。動きを減らす設定の人には出さない -->
+<script>try{if(!sessionStorage.getItem('kk-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('has-intro')}catch(e){}</script>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -68,7 +70,20 @@
 </div>
 <div class="bg-grain" aria-hidden="true"></div>
 
-<!-- 0. ローディング：リングが一周して開く（KVのリングへ連続） -->
+<!-- 0. オープニング（入口の1回だけ）：心拍の線 → 光の波 → ロゴ。終わると黒幕が上下に割れてサイトが現れる -->
+<div id="intro" aria-label="オープニング映像">
+  <div class="intro-stage">
+    <div class="intro-frame">
+      <video class="intro-video" data-src="movies/intro-cinematic-logo.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+      <p class="intro-caption">建設業の健康経営プロジェクト</p>
+    </div>
+  </div>
+  <span class="intro-seam" aria-hidden="true"></span>
+  <button class="intro-skip" type="button">スキップ</button>
+  <span class="intro-bar" aria-hidden="true"></span>
+</div>
+
+<!-- 0. ローディング：リングが一周して開く（KVのリングへ連続）。オープニング映像を流すときは出さない -->
 <div id="loading" aria-hidden="true">
   <div class="loader">
     <svg viewBox="0 0 72 72"><circle class="track" cx="36" cy="36" r="32"/><circle class="arc" cx="36" cy="36" r="32"/></svg>
@@ -686,6 +701,6 @@
 
 <div class="cta-fixed"><a class="btn" href="#contact">無料で相談する</a></div>
 
-<script src="assets/main.js?v=20261209f"></script>
+<script src="assets/main.js?v=20261212a"></script>
 </body>
 </html>
