@@ -4,19 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
-  建設業向け 健康経営プロジェクト 特設サイト（募集窓口）
-  文章は社内資料（導入可能メニュー／アクションプラン／健康経営プロジェクト資料／ウェルビーイング解説図／連携提案資料／メモ）をもとに書き起こし。
+  健康経営推進プロジェクト 特設サイト（募集窓口）
+  文章はクライアントのヒアリングシート回答（SEO・LLMO）と、公的機関・関係団体の公開情報をもとに作成。
+  2026-12-17 P0対応: 料金・未確認の数値や主張を外した（必要なら git の履歴 9f127be 以前から戻せる）。
   「要確認」「要差替」コメントの箇所は、公開前に事実関係・数値・社名を必ず確認すること。
 -->
-<title>建設業の健康経営プロジェクト | 健康経営優良法人の認定取得を伴走支援</title>
-<meta name="description" content="建設業に特化した健康経営プロジェクト。健康経営優良法人の認定取得に必要な書類作成の代行、従業員向け福利厚生10種、助成金・奨励金の情報提供までをまとめて支援し、その先のウェルビーイング経営へつなげます。">
+<title>健康経営推進プロジェクト | 建設業の健康経営・認定申請をオンラインで伴走支援</title>
+<!-- 確認期間中は検索結果に出さない。クライアント・エコステージ協会の確認が済み、本公開するときにこの1行を消す -->
+<meta name="robots" content="noindex">
+<meta name="description" content="健康経営推進プロジェクトは、建設業の中小零細企業・工事店を中心に、健康経営と健康経営優良法人の認定申請をオンラインで伴走支援します。認定取得後も健康的な職場を長く保てるよう支援し、ウェルビーイング経営への発展をめざします。建設業以外の全業種、従業員1名の会社からご相談いただけます。">
 <meta name="theme-color" content="#f7f5ef">
-<!-- 独自ドメインにする場合は canonical / og:url を差し替え。og:image は未設定（要差替） -->
+<!-- 独自ドメインにする場合は canonical / og:url / og:image を差し替え -->
 <link rel="canonical" href="https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="建設業の健康経営プロジェクト | 健康経営優良法人の認定取得を伴走支援">
-<meta property="og:description" content="書類作成の代行・福利厚生10種・助成金情報まで。建設業の健康経営優良法人の認定取得を、申請から認定まで伴走します。">
+<meta property="og:title" content="健康経営推進プロジェクト | 建設業の健康経営・認定申請をオンラインで伴走支援">
+<meta property="og:description" content="建設業の中小零細企業・工事店を中心に、健康経営と認定申請をオンラインで伴走支援。認定取得後も健康的な職場を保ち、ウェルビーイング経営へ。">
 <meta property="og:url" content="https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/">
+<meta property="og:image" content="https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="朝日の差す建設現場で、図面を手に笑顔で打ち合わせをする作業員たち">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="健康経営推進プロジェクト">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="images/favicon.png">
 <!-- オープニング映像は「サイトに入った最初の1回だけ」。同じタブで再読み込み・ページ移動して戻っても再生しない（sessionStorage で判定）。動きを減らす設定の人には出さない。
@@ -25,18 +35,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261212h">
+<link rel="stylesheet" href="assets/style.css?v=20261217b">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@graph":[
-    {"@type":"Organization","name":"建設業の健康経営プロジェクト（運営：要差替）","url":"https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/","logo":"https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/images/logo.png"},
-    {"@type":"FAQPage","mainEntity":[
-      {"@type":"Question","name":"従業員が数名の会社でも申請できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。中小規模法人部門があり、認定企業の多くは従業員50名未満の会社です。小さな会社でも無理のない体制づくりから始められます。"}},
-      {"@type":"Question","name":"申請から認定まで、どれくらいかかりますか？","acceptedAnswer":{"@type":"Answer","text":"申請は毎年8月中旬から10月中旬ごろに受け付けられ、認定は翌年3月ごろに発表されます。東京都の法人は先に健康保険組合連合会東京連合会の認定（約6か月の取り組み）を経てから申請します。"}},
-      {"@type":"Question","name":"申請書類は自社で作る必要がありますか？","acceptedAnswer":{"@type":"Answer","text":"申請に必要な70部以上の書類は、私たちが作成を代行します。経営者ご自身の健康診断の受診など、御社でしかできない手続きのみお願いしています。"}}
-    ]}
+    {"@type":"WebSite","@id":"https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/#website","name":"健康経営推進プロジェクト","url":"https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/","inLanguage":"ja","publisher":{"@id":"https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/#org"}},
+    {"@type":"Organization","@id":"https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/#org","name":"健康経営推進プロジェクト","url":"https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/","logo":"https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/images/logo.png",
+     "description":"建設業の中小零細企業・工事店を中心に、健康経営と健康経営優良法人の認定申請をオンラインで伴走支援するプロジェクト。",
+     "knowsAbout":["健康経営","健康経営優良法人","ウェルビーイング経営","建設業"]},
+    {"@type":"Service","@id":"https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/#service","name":"健康経営の伴走支援","serviceType":"健康経営・健康経営優良法人の認定申請の伴走支援","provider":{"@id":"https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/#org"},
+     "description":"現状の聞き取りから担当コンサルタントによるオンラインでの伴走まで。認定取得後も健康的な職場を長く保てるよう支援し、ウェルビーイング経営への発展をめざす。訪問はせず、原則オンラインで支援する。",
+     "audience":{"@type":"BusinessAudience","name":"建設業の中小零細企業・工事店（建設業以外の全業種、従業員1名の企業も対象）"},
+     "availableChannel":{"@type":"ServiceChannel","name":"お問い合わせフォーム・オンラインミーティング","serviceUrl":"https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/#contact"}}
   ]
+
 }
 </script>
 </head>
@@ -50,8 +63,6 @@
   </defs>
   <symbol id="ico-line" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#06C755"/><path fill="#fff" d="M24 9.5c-8.8 0-16 5.8-16 13 0 6.4 5.7 11.8 13.4 12.8.5.1 1.2.4 1.4.8.2.4.1 1 .1 1.4l-.2 1.4c-.1.4-.3 1.6 1.4.9 1.7-.7 9.2-5.4 12.5-9.3 2.3-2.5 3.4-5.1 3.4-8 0-7.2-7.2-13-16-13z"/><text x="24" y="26" fill="#06C755" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="8.4" text-anchor="middle">LINE</text></symbol>
   <symbol id="ico-instagram" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="url(#igGrad)"/><rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="24" cy="24" r="5.6" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="30.7" cy="17.3" r="1.7" fill="#fff"/></symbol>
-  <symbol id="ico-x" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#000"/><path fill="#fff" transform="translate(12 12)" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
-  <symbol id="ico-facebook" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1877F2"/><path fill="#fff" d="M26.6 39V26.4h4.1l.6-4.8h-4.7v-3c0-1.4.4-2.3 2.4-2.3h2.5v-4.3c-.4-.1-1.9-.2-3.6-.2-3.6 0-6 2.2-6 6.2v3.6h-4.1v4.8h4.1V39z"/></symbol>
   <symbol id="ico-youtube" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#FF0000"/><path fill="#fff" d="M19.5 15.8v16.4L33.2 24z"/></symbol>
   <symbol id="ico-tiktok" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#000"/><g transform="translate(13 12) scale(.92)"><path fill="#25F4EE" transform="translate(-.9 -.7)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#FE2C55" transform="translate(.9 .7)" d="M12.525.02c1.31-.02 2.61-.01 3.910-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.030-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.360.01-4.03-.01-8.05.02-12.07z"/><path fill="#fff" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.960-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></g></symbol>
 </svg><!-- 背景は4層：①ベースのグラデーション → ②ゆっくり漂うオーロラ → ③スクロール速度の違う奥行きの輪・光 → ④粒子（グレイン） -->
@@ -78,7 +89,7 @@
       <video class="intro-video" data-src="movies/intro-cinematic-logo.mp4?v=20261212e" muted playsinline preload="none" aria-hidden="true"></video>
       <span class="intro-wait" aria-hidden="true"></span>
       <span class="intro-pct" aria-hidden="true">読み込み中</span>
-      <p class="intro-caption">建設業の健康経営プロジェクト</p>
+      <p class="intro-caption">健康経営推進プロジェクト</p>
     </div>
   </div>
   <span class="intro-seam" aria-hidden="true"></span>
@@ -102,50 +113,57 @@
   </nav>
   <div class="header-actions">
     <ul class="sns" aria-label="公式SNS">
-      <!-- 要差替: 各SNSの公式アカウントURL（現在は準備中のため href="#"） -->
-      <li><a href="#" data-sns-pending aria-label="公式LINE（準備中）" title="公式LINE（準備中）"><svg><use href="#ico-line"/></svg></a></li>
+      <!-- 要差替: 各SNSの公式アカウントURL（現在は準備中のため href="#"）。掲載するのは Instagram・TikTok・YouTube・LINE公式の4つ（クライアント提示の15項目） -->
       <li><a href="#" data-sns-pending aria-label="Instagram（準備中）" title="Instagram（準備中）"><svg><use href="#ico-instagram"/></svg></a></li>
       <li><a href="#" data-sns-pending aria-label="TikTok（準備中）" title="TikTok（準備中）"><svg><use href="#ico-tiktok"/></svg></a></li>
       <li><a href="#" data-sns-pending aria-label="YouTube（準備中）" title="YouTube（準備中）"><svg><use href="#ico-youtube"/></svg></a></li>
-      <li><a href="#" data-sns-pending aria-label="X（準備中）" title="X（準備中）"><svg><use href="#ico-x"/></svg></a></li>
-      <li><a href="#" data-sns-pending aria-label="Facebook（準備中）" title="Facebook（準備中）"><svg><use href="#ico-facebook"/></svg></a></li>
+      <li><a href="#" data-sns-pending aria-label="LINE公式アカウント（準備中）" title="LINE公式アカウント（準備中）"><svg><use href="#ico-line"/></svg></a></li>
     </ul>
-    <a class="btn btn--accent" href="#contact">無料で相談する</a>
+    <a class="btn btn--accent" href="#contact">相談する</a>
     <button class="menu-btn js-menu" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
   </div>
 </header>
 <nav class="drawer" id="drawer" aria-label="モバイルメニュー">
+  <a href="#about">このプロジェクトについて</a>
   <a href="#concept">なぜ今なのか</a>
+  <a href="#challenges">建設業の健康課題</a>
+  <a href="#definition">健康経営とは</a>
   <a href="#merit">認定のメリット</a>
   <a href="#service">支援内容</a>
-  <a href="#price">費用と助成金</a>
-  <a href="#flow">認定までの流れ</a>
+  <a href="#roadmap">ウェルビーイング経営への道筋</a>
+  <a href="#related">関連するご案内</a>
+  <a href="#recruit">評価員・チャレンジ企業の募集</a>
+  <a href="#price">費用について</a>
+  <a href="#flow">支援開始までの流れ</a>
   <a href="#faq">よくある質問</a>
   <a href="#contact">お問い合わせ</a>
 </nav>
 
 <main id="top">
-<!-- 2. KV：h1は理念。キー演出＝進捗リング（ここ1箇所だけ） -->
+<!-- 2. KV：h1はブランドメッセージ（指示書 04 のコンセプト案）。旧h1「現場を支える人の健康を、会社の信用に変えていく。」はフッターの説明文に残している -->
 <section class="kv">
   <div class="inner">
     <div>
-      <p class="kicker kv-in" style="--delay:0ms">建設業のための健康経営プロジェクト</p>
-      <h1 class="kv-in" style="--delay:120ms"><span class="ib">現場を支える人の健康を、</span><span class="ib">会社の<em>信用</em>に変えていく。</span></h1>
-      <p class="lead kv-in" style="--delay:260ms">建設業に特化した「健康経営プロジェクト」です。健康経営優良法人の認定取得に必要な書類づくりから、従業員向けの福利厚生、助成金・奨励金の情報まで、申請から認定までまとめて伴走します。</p>
+      <p class="kicker kv-in" style="--delay:0ms">健康経営推進プロジェクト ｜ 建設業から始める健康経営</p>
+      <h1 class="kv-in" style="--delay:120ms"><span class="ib">健康経営の、</span><span class="ib"><em>その先</em>へ。</span></h1>
+      <p class="kv-sub kv-in" style="--delay:200ms">建設業から始める、持続可能なウェルビーイング経営。</p>
+      <p class="lead kv-in" style="--delay:260ms">「健康経営推進プロジェクト」は、建設業の中小零細企業・工事店を中心に、健康経営と健康経営優良法人の認定申請をオンラインで伴走支援するプロジェクトです。認定取得を一つのステップとして、企業と従業員がともに健やかに成長できる職場づくりを、無理なく、着実に進めます。</p>
       <div class="kv-cta kv-in" style="--delay:340ms">
-        <a class="btn btn--accent" href="#contact">無料で相談する <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn" href="#merit">認定のメリットを見る</a>
+        <a class="btn btn--accent" href="#contact" data-inquiry="mail">健康経営について相談する <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="#contact" data-inquiry="document">資料を請求する</a>
       </div>
+      <!-- ヒアリングシート No.06・07・10 の回答にもとづく -->
       <ul class="kv-badges kv-in" style="--delay:420ms">
-        <li>申請書類70部以上を作成代行</li><li>健康づくりの福利厚生を10種導入</li><li>助成金・奨励金の情報を毎月お届け</li>
+        <li>全業種対象・従業員1名から相談できる</li><li>訪問なし、オンラインで完結</li><li>認定の先、ウェルビーイング経営へ</li>
       </ul>
     </div>
 
     <div class="kv-stage">
       <span class="kv-plate" data-depth=".06" aria-hidden="true"></span>
       <span class="kv-halo" data-depth=".12" aria-hidden="true"></span>
+      <!-- 「社労士提携」バナー（images/photo/banner-sharoushi.jpg）は、提携関係の確認が取れるまで外した。確認後に戻す場合はこの img を差し替える -->
       <figure class="kv-visual kv-in" style="--delay:200ms" data-depth="-.03">
-        <img src="images/photo/banner-sharoushi.jpg" alt="健康経営 社労士提携 ― 健康と働きやすい職場づくりを専門家と連携してサポート" width="1600" height="900" fetchpriority="high">
+        <img src="images/photo/photo-sunrise-team.jpg" alt="朝日の差す建設現場で、図面を手に笑顔で打ち合わせをする作業員たち" width="1672" height="941" fetchpriority="high">
       </figure>
     </div>
   </div>
@@ -175,14 +193,15 @@
 <!-- 文字マーキー①（FV直下）：2段・左右逆向き。ホバーしても止まらない -->
 <div class="marquee" aria-hidden="true">
   <div class="mq-row mq-row--fill js-marquee" data-speed="46">
-    <div class="mq-track"><div class="mq-group"><span>健康経営優良法人</span><i>◆</i><span>建設業のための認定取得支援</span><i>◆</i><span>社労士提携</span><i>◆</i></div></div>
+    <div class="mq-track"><div class="mq-group"><span>健康経営優良法人</span><i>◆</i><span>建設業のための認定取得支援</span><i>◆</i><span>ウェルビーイング経営へ</span><i>◆</i></div></div>
   </div>
   <div class="mq-row mq-row--line js-marquee" data-speed="38" data-reverse>
-    <div class="mq-track"><div class="mq-group"><span>現場を支える人の健康を、会社の信用へ</span><i>◆</i><span>書類作成代行</span><i>◆</i><span>福利厚生十種</span><i>◆</i><span>助成金情報</span><i>◆</i></div></div>
+    <div class="mq-track"><div class="mq-group"><span>現場を支える人の健康を、会社の信用へ</span><i>◆</i><span>全業種対象</span><i>◆</i><span>オンラインで完結</span><i>◆</i><span>認定の、その先へ</span><i>◆</i></div></div>
   </div>
 </div>
 
-<!-- 2.2 15秒動画（KV直下：バナーの次に「動き」で要点を伝える） -->
+<!-- 2.2 15秒動画（非表示中）。健康経営編は映像内で「入札加点・金利優遇」を訴求していること、火災対策と長寿命化編はヒアリングに記載がないことから、
+     内容の確認が取れるまで外した。戻すときは、この下の section を囲んでいるコメントを外す
 <section class="reels-section" id="movie">
   <div class="inner reels-wrap">
     <div class="reels-copy">
@@ -211,8 +230,9 @@
     </div>
   </div>
 </section>
+-->
 
-<!-- 2.5 現場の写真（KVからコンセプトへのつなぎ） -->
+<!-- 2.5 現場の写真（非表示中）：同じ写真をFVに使ったため外した。戻すときは、この下の section を囲んでいるコメントを外す
 <section class="photo-section">
   <div class="inner">
     <figure class="photo-band reveal">
@@ -221,17 +241,47 @@
     </figure>
   </div>
 </section>
+-->
+
+<!-- 2.6 プロジェクトの概要：事業の位置づけ・対象・支援内容・めざすことを1か所にまとめる（検索・AI要約でも読み取りやすくする）。
+     2026-12-17 クライアント提示の「ホームページへの反映内容」（15項目）にもとづく。運営主体の正式な表記は確認中 -->
+<section id="about">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="kicker reveal">このプロジェクトについて</p>
+      <h2 class="h2 reveal">建設業の現場から、<br><em>働く人の健康</em>を経営の力に。</h2>
+      <p class="h-sub reveal">健康経営推進プロジェクトの概要です。</p>
+    </div>
+    <table class="table reveal">
+      <tr><th>名称</th><td>健康経営推進プロジェクト</td></tr>
+      <tr><th>主な対象</th><td>建設業の中小零細企業・工事店<small>建設業以外の全業種も対象です。企業の規模は問わず、従業員1名の会社からご相談いただけます。</small></td></tr>
+      <tr><th>ご相談いただく方</th><td>経営者・幹部社員・現場主任・総務担当者</td></tr>
+      <tr><th>支援の内容</th><td>健康経営の取り組みと、健康経営優良法人の認定申請に向けた伴走支援<small>認定を取ったあとも、健康的な職場を長く保てるよう支援します。</small></td></tr>
+      <tr><th>支援の方法</th><td>原則オンライン（訪問はしません）</td></tr>
+      <tr><th>めざすこと</th><td>健康経営から、ウェルビーイング経営への発展</td></tr>
+      <tr><th>情報の発信</th><td>国の政策、社会的な背景、建設業が抱える課題を、わかりやすくお伝えします</td></tr>
+    </table>
+    <p class="kicker reveal" style="margin-top:72px">こんな方からのご相談をお待ちしています</p>
+    <ul class="steps stagger" style="margin-top:28px">
+      <li class="step" style="--i:0"><span class="no">経営者</span><h3>何から始めればいいか知りたい</h3><p>健康経営に取り組みたいけれど、最初の一歩がわからない。</p></li>
+      <li class="step" style="--i:1"><span class="no">幹部社員</span><h3>会社の方針として形にしたい</h3><p>健康づくりを、会社の仕組みとして続けていきたい。</p></li>
+      <li class="step" style="--i:2"><span class="no">現場主任</span><h3>現場の人の体調が気になる</h3><p>現場で働く人の健康と安全を、もっと守りたい。</p></li>
+      <li class="step" style="--i:3"><span class="no">総務担当者</span><h3>申請の準備を相談しながら進めたい</h3><p>認定申請に向けた準備を、ひとりで抱えこまずに進めたい。</p></li>
+    </ul>
+  </div>
+</section>
 
 <!-- 3. なぜ今なのか（コンセプト） -->
 <section id="concept">
   <div class="inner concept">
     <div>
       <p class="kicker reveal">なぜ、今なのか</p>
-      <h2 class="h2 reveal">健康経営は、<br><em>やらないと遅れる</em><br>時代に入った。</h2>
-      <p class="h-sub reveal">「やったほうがいい」取り組みから、経営の前提へ。</p>
-      <!-- 要確認: ストレスチェック義務化の施行日（資料では2028年4月1日）。労働安全衛生法改正により50人未満の事業場へ拡大予定 -->
-      <p class="lead reveal" style="margin-top:32px">これまで従業員50人以上の事業場に義務づけられていたストレスチェックは、法改正により2028年までに50人未満の事業場にも広がる予定です。ハラスメント相談窓口の設置は、2022年からすべての中小企業の義務になっています。</p>
-      <p class="lead reveal" style="margin-top:18px">国は健康経営を成長戦略の柱に据え、ISOや人的資本経営と結びつけた「ウェルビーイング経営」への移行を進めています。許可業種である建設業にとって、従業員の健康と安全を仕組みで守ることは、取引や入札、採用の場で評価される経営の土台になりつつあります。</p>
+      <!-- 旧見出し「健康経営は、やらないと遅れる時代に入った。」は、過度に不安をあおらないよう、根拠のある制度の期限を軸にした表現へ変更 -->
+      <h2 class="h2 reveal">小さな会社にも、<br>健康を<em>仕組み</em>で守る<br>時代が来ている。</h2>
+      <p class="h-sub reveal">2028年4月、ストレスチェックの義務が50人未満の事業場にも広がります。</p>
+      <!-- 確認済み（2026-12-17）: 厚生労働省「ストレスチェック制度・メンタルヘルス対策」ページ。2025年5月公布の改正労働安全衛生法により、令和10年（2028年）4月1日から50人未満の事業場も義務化 -->
+      <p class="lead reveal" style="margin-top:32px">これまで労働者50人以上の事業場に義務づけられていたストレスチェックは、2025年5月に公布された改正労働安全衛生法により、<strong>2028年4月1日</strong>から50人未満の事業場でも義務になります。小さな会社にとっても、従業員の心と体の健康を「仕組み」で守ることが求められる時代です。<a class="src-link" href="https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei12/" target="_blank" rel="noopener">出典：厚生労働省</a></p>
+      <p class="lead reveal" style="margin-top:18px">現場の工程に追われ、健康の管理が一人ひとりの努力に任されがちな建設業でこそ、会社として健康づくりに取り組む意味があります。</p>
     </div>
     <div class="cycle reveal" aria-label="方針を決める、実行する、評価する、改善するの4つが循環する図（健康経営のPDCA）">
       <svg viewBox="0 0 440 440" aria-hidden="true">
@@ -254,145 +304,159 @@
 <section class="section-dark" id="numbers">
   <div class="inner">
     <p class="kicker reveal">数字で見る健康経営</p>
-    <h2 class="h2 reveal">認定を目指す会社は、<br><em>毎年過去最多</em>を更新中。</h2>
-    <p class="h-sub reveal">小さな会社ほど、いま動き出しています。</p>
+    <h2 class="h2 reveal">認定をめざす中小企業は、<br>前年から<em>1割以上</em>増えた。</h2>
+    <p class="h-sub reveal">健康経営優良法人2027の申請数（速報値）より。</p>
+    <!-- 確認済み（2026-12-17）: ACTION!健康経営（健康経営優良法人認定事務局）2026.11.02 掲載の速報値。2026年10月30日時点 -->
     <div class="stats stagger" style="margin-top:64px">
-      <div class="stat" style="--i:0"><div><span class="num js-count-up" data-to="20280">0</span><span class="unit">件</span></div><p class="label">中小規模法人部門の申請数（健康経営優良法人2025）</p></div>
-      <div class="stat" style="--i:1"><div><span class="unit" style="margin:0 6px 0 0">約</span><span class="num js-count-up" data-to="51">0</span><span class="unit">倍</span></div><p class="label">2016年度と比べた申請数の伸び</p></div>
-      <div class="stat" style="--i:2"><div><span class="num js-count-up" data-to="67.2">0</span><span class="unit">%</span></div><p class="label">認定企業のうち従業員50名未満の会社の割合</p></div>
+      <div class="stat" style="--i:0"><div><span class="num js-count-up" data-to="26103">0</span><span class="unit">法人</span></div><p class="label">中小規模法人部門の認定申請数（健康経営優良法人2027）</p></div>
+      <div class="stat" style="--i:1"><div><span class="unit" style="margin:0 6px 0 0">＋</span><span class="num js-count-up" data-to="11.3">0</span><span class="unit">%</span></div><p class="label">中小規模法人部門の申請数の前年度比</p></div>
+      <div class="stat" style="--i:2"><div><span class="num js-count-up" data-to="4472">0</span><span class="unit">法人</span></div><p class="label">大規模法人部門の健康経営度調査の回答数（同）</p></div>
     </div>
-    <!-- 要確認: 数値の出典（経済産業省の公表値か、提携先資料の集計か）と年度 -->
-    <p class="note">※経済産業省の公表資料および提携先の集計資料をもとに作成。数値は年度により変わります。</p>
+    <p class="note">※2026年10月30日時点の速報値。出典：<a href="https://kenko-keiei.jp/7390/" target="_blank" rel="noopener">ACTION!健康経営（健康経営優良法人認定事務局）</a></p>
   </div>
 </section>
 
-<!-- 5. 認定のメリット＋認定企業の声 -->
+<!-- 4.5 建設業が抱える課題：ヒアリングシート No.08（地場ゼネコンの現場主任・現場管理の方との会話）にもとづく。
+     実在の人物の発言として引用せず、課題として書き直している。架空のインタビューは作らない -->
+<section id="challenges">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="kicker reveal">建設業の健康課題</p>
+      <h2 class="h2 reveal">現場を守る人の健康は、<br><em>誰が守る</em>のでしょうか。</h2>
+      <p class="h-sub reveal">働き方改革だけでは解決しきれない、建設業の健康課題があります。</p>
+      <p class="lead reveal" style="margin-top:28px">建設現場で働く方々との日々の会話から、次のような実情が見えてきます。</p>
+    </div>
+    <div class="scenes">
+      <article class="scene reveal">
+        <p class="scene-tag">01 ／ 工程に追われる働き方</p>
+        <h3>現場の進行管理は、<br>途切れずに続く。</h3>
+        <p>働き方改革が進んでも、現場の進行管理は続けて発生します。土日祝日にまで仕事が食い込むこともあります。</p>
+      </article>
+      <article class="scene reveal">
+        <p class="scene-tag">02 ／ 現場管理者に集まる負担</p>
+        <h3>段取り、教育、近隣対策。<br>抱える仕事が多い。</h3>
+        <p>作業者の段取り、新規入場者への教育、現場近隣への事前対策。現場管理者が抱える仕事は多く、精神的な負担にもつながります。</p>
+      </article>
+      <article class="scene reveal">
+        <p class="scene-tag">03 ／ 本社から遠い現場事務所</p>
+        <h3>現場事務所に詰め、<br>本社に寄る機会が少ない。</h3>
+        <p>現場管理者は現場事務所に詰めていることが多く、本社の事務所に立ち寄る機会はあまりありません。</p>
+      </article>
+      <article class="scene reveal">
+        <p class="scene-tag">04 ／ 「自分の問題」になりがちな健康</p>
+        <h3>健康的な環境を保つことが、<br>個人任せになっている。</h3>
+        <p>その結果、健康的な環境を保つことは、一人ひとりの問題として扱われがちです。</p>
+      </article>
+    </div>
+    <p class="lead reveal" style="margin-top:48px"><strong>現場管理者の負担を、個人の問題で終わらせない。</strong>会社として、働く人の健康づくりに取り組む仕組みが、健康経営です。</p>
+  </div>
+</section>
+
+<!-- 4.6 用語の定義（検索・AI要約で引用されやすいよう、短い定義を表にまとめる） -->
+<section id="definition">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="kicker reveal">健康経営とは</p>
+      <h2 class="h2 reveal">健康管理を、<br><em>経営の視点</em>で考える。</h2>
+      <p class="h-sub reveal">このサイトで使う言葉の意味を、まとめました。</p>
+    </div>
+    <!-- 確認済み（2026-12-17）: 経済産業省「健康経営」ページの説明。ウェルビーイング経営は本サイトでの使い方として書いている（公的な定義ではない） -->
+    <table class="table reveal">
+      <tr><th>健康経営</th><td>従業員等の健康管理を経営的な視点で考え、戦略的に実践すること（経済産業省の説明より）。<small>従業員への健康投資は、活力や生産性の向上など組織の活性化をもたらし、結果的に業績の向上などにつながると期待されています。<a href="https://www.meti.go.jp/policy/mono_info_service/healthcare/kenko_keiei.html" target="_blank" rel="noopener">出典：経済産業省</a></small></td></tr>
+      <tr><th>健康経営優良法人</th><td>優良な健康経営に取り組む法人を「見える化」するため、経済産業省が平成28年度に創設した認定制度で認定された法人です。<small>中小規模法人部門と大規模法人部門があります。<a href="https://www.meti.go.jp/policy/mono_info_service/healthcare/kenko_keiei.html" target="_blank" rel="noopener">出典：経済産業省</a></small></td></tr>
+      <tr><th>ウェルビーイング経営<br>（このサイトでの意味）</th><td>心と体の健康にとどまらず、企業と従業員がともに健やかに成長できる状態をめざす経営のことを、このサイトでは「ウェルビーイング経営」と呼んでいます。<small>一般社団法人エコステージ協会の「ウェルビーイング経営ステージ」については、<a href="#wellbeing">こちら</a>で紹介しています。</small></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 5. 認定のメリット -->
 <section id="merit">
   <div class="inner">
     <div class="sec-head">
       <p class="kicker reveal">認定のメリット</p>
-      <h2 class="h2 reveal">認定ロゴひとつで、<br>会社の評価が<em>6つ</em>変わる。</h2>
-      <p class="h-sub reveal">入札・融資・採用。取引の場面で、目に見える差になります。</p>
+      <h2 class="h2 reveal">認定を受けると、<br>使える<em>制度</em>が広がる。</h2>
+      <p class="h-sub reveal">国や自治体、金融機関などが、健康経営優良法人を対象にした優遇措置を設けています。</p>
     </div>
-    <!-- 要確認: 自治体数・金融機関数・各制度の内容は年度により変動 -->
+    <!-- 確認済み（2026-12-17）: ACTION!健康経営（健康経営優良法人認定事務局）の「国の取り組み」「地域の取り組み」ページ。
+         利率・補助上限などの数字は年度で変わるため載せていない -->
     <div class="scenes">
       <article class="scene reveal">
-        <p class="scene-tag">01 ／ 公共工事・入札</p>
-        <h3>入札の審査で、<br>「健康経営」が加点になる。</h3>
-        <p>公共工事の入札審査で健康経営の取り組みを加点する自治体が増えています（提携先調べで24から45自治体へ）。許可業種である建設業にとって、受注の機会に直接かかわるメリットです。</p>
+        <p class="scene-tag">01 ／ 入札</p>
+        <h3>自治体の入札で、<br>評価される場合がある。</h3>
+        <p>自治体などによる健康経営のインセンティブには、「入札関係」に分類されるものがあります。対象や内容は自治体ごとに異なります。</p>
       </article>
       <article class="scene reveal">
-        <p class="scene-tag">02 ／ 融資・金利</p>
-        <h3>借入の金利や保証料が、<br>優遇されることがある。</h3>
-        <p>健康経営に取り組む法人向けに、金利優遇や保証料の減免を用意する銀行は全国で96行にのぼります（提携先調べ）。日本政策金融公庫の働き方改革関連の融資でも、認定法人には特別利率が設けられています。</p>
+        <p class="scene-tag">02 ／ 融資</p>
+        <h3>認定法人向けの、<br>特別な利率がある。</h3>
+        <p>日本政策金融公庫の「働き方改革推進支援資金」では、健康経営優良法人の認定を受けている方に特別利率が設けられています。</p>
       </article>
       <article class="scene reveal">
         <p class="scene-tag">03 ／ 採用</p>
-        <h3>求人票に、<br>「人を大切にする会社」の印を。</h3>
-        <p>ハローワークの求人票に認定ロゴを掲載でき、大手の求人サイトでも「健康経営優良法人」で検索できるようになっています。若手が会社を選ぶとき、目に見える判断材料になります。</p>
+        <h3>求人票に、<br>認定のロゴマークを。</h3>
+        <p>ハローワークの求人票に「健康経営優良法人」のロゴマークを使えます。会社を選ぶ人にとって、目に見える判断材料になります。</p>
       </article>
       <article class="scene reveal">
         <p class="scene-tag">04 ／ 外国人材</p>
-        <h3>外国人材の在留資格申請が、<br>スムーズになる。</h3>
-        <p>就労ビザの申請では、認定法人は最も手続きが簡単な「カテゴリー1」の対象になります。提出書類が減り、審査期間の短縮も見込めます。</p>
+        <h3>在留資格の審査手続きが、<br>簡素になる。</h3>
+        <p>出入国在留管理庁の在留資格審査で、健康経営優良法人は提出資料の「カテゴリー1」に当たる企業として認められ、手続きを簡素にできます。</p>
       </article>
       <article class="scene reveal">
         <p class="scene-tag">05 ／ 補助金</p>
-        <h3>補助金の審査で、<br>評価されやすくなる。</h3>
-        <p>ものづくり補助金など、一部の補助金では健康経営優良法人の認定が審査の加点項目になっています。設備投資や新事業の資金を得るうえで、後押しになります。</p>
+        <h3>補助金の申請で、<br>優遇措置を受けられることがある。</h3>
+        <p>国の補助金などで、健康経営優良法人であることにより、申請時に加点などの優遇措置が受けられるしくみがあります。</p>
       </article>
       <article class="scene reveal">
-        <p class="scene-tag">06 ／ 信用・ブランド</p>
-        <h3>国のサイトに社名が載り、<br>取引先の見る目が変わる。</h3>
-        <p>認定法人は経済産業省の関連サイトで公表されます。名刺やホームページ、現場の看板にロゴを掲げることで、元請・取引先に対して法令を守り人を大切にする会社であることを示せます。</p>
+        <p class="scene-tag">06 ／ 公表</p>
+        <h3>認定法人として、<br>社名が公表される。</h3>
+        <p>認定法人は、認定事務局のポータルサイト「ACTION!健康経営」の認定法人一覧で公表されます。</p>
       </article>
     </div>
-
-    <div class="sec-head" style="margin:clamp(80px,10vw,128px) 0 40px">
-      <p class="kicker reveal">認定企業の声</p>
-      <h3 class="h2 h2--sm reveal">認定を取った会社は、<br>こう実感しています。</h3>
-      <p class="h-sub reveal">経済産業省の認定企業アンケートで多かった回答です。</p>
-    </div>
-    <!-- 要確認: 経済産業省 認定企業アンケートの調査年・回答数 -->
-    <div class="voices stagger">
-      <figure class="voice" style="--i:0">
-        <p class="count">4,241<small>社</small></p>
-        <blockquote><b>企業ブランドイメージが向上した</b>「従業員を大切にする会社」というメッセージが伝わり、取引先や地域からの見られ方が変わったという声が最も多く寄せられています。</blockquote>
-        <figcaption>採用・ブランド</figcaption>
-      </figure>
-      <figure class="voice" style="--i:1">
-        <p class="count">3,804<small>社</small></p>
-        <blockquote><b>健康づくりの施策が進めやすくなった</b>認定という目標ができたことで、社内の理解が得やすくなり、健診の受診や相談窓口の利用が広がったという声が続きます。</blockquote>
-        <figcaption>社内の取り組み</figcaption>
-      </figure>
-      <figure class="voice" style="--i:2">
-        <p class="count">2,811<small>社</small></p>
-        <blockquote><b>社内のコミュニケーションが増えた</b>健康をきっかけに声をかけ合う場面が増え、定着率やモチベーションの向上につながったと答えた会社も少なくありません。</blockquote>
-        <figcaption>エンゲージメント</figcaption>
-      </figure>
-    </div>
-    <p class="note reveal" style="margin-top:20px">※経済産業省「健康経営優良法人 認定企業アンケート」より（複数回答）。</p>
+    <p class="note reveal" style="margin-top:28px">※各制度の内容や対象は、年度・自治体・金融機関によって異なります。ご利用の際は各制度の公式情報をご確認ください。出典：<a href="https://kenko-keiei.jp/shakai/" target="_blank" rel="noopener">ACTION!健康経営「国の取り組み」</a>・<a href="https://kenko-keiei.jp/chiiki/" target="_blank" rel="noopener">「地域の取り組み」</a></p>
   </div>
 </section>
 
 <div class="hairline" aria-hidden="true"></div>
 
-<!-- 6. 支援内容：3本柱＋福利厚生10種 -->
+<!-- 6. 支援内容：ヒアリングシート No.07・10・11 の回答にもとづく。
+     旧版の「申請書類70部以上の作成代行」「福利厚生10種」「助成金情報の毎週配信」は、提供内容の確認が取れるまで外した -->
 <section id="service">
   <div class="inner">
     <div class="sec-head">
-      <p class="kicker reveal">支援内容</p>
-      <h2 class="h2 reveal">認定に必要なことを、<br><em>まるごと</em>引き受けます。</h2>
-      <p class="h-sub reveal">書類・福利厚生・助成金。3本の柱で、申請から認定まで伴走します。</p>
+      <p class="kicker reveal">伴走支援</p>
+      <h2 class="h2 reveal">経営者が、<br><em>ひとりで抱えこまない</em>健康経営。</h2>
+      <p class="h-sub reveal">認定を取るまでも、取ったあとも。健康的な職場を長く保てるよう伴走します。</p>
     </div>
     <div class="scenes scenes--3">
       <article class="scene reveal">
         <div class="scene-art scene-art--photo"><img src="images/photo/photo-support-team.jpg" alt="ヘッドセットをつけたサポート担当が、笑顔で電話対応をしているオフィス" width="1200" height="675" loading="lazy"></div>
-        <p class="scene-tag">01 ／ 認定取得サポート</p>
-        <h3>手間のかかる申請書類は、<br>私たちが作ります。</h3>
+        <p class="scene-tag">01 ／ 現状の聞き取り</p>
+        <h3>何から始めればいいか、<br>から一緒に考えます。</h3>
         <ul class="ticks">
-          <li>申請に必要な70部以上の書類を作成代行</li>
-          <li>健康宣言の作成と社内への周知を支援</li>
-          <li>ID発行・宣誓書の郵送・Web申請まで伴走</li>
-          <li>オンラインのオリエンテーションで社内に定着</li>
+          <li>会社の状況と、いまの取り組みをうかがう</li>
+          <li>メール・電話・オンラインミーティングから、ご都合に合わせて</li>
         </ul>
       </article>
       <article class="scene reveal">
         <div class="scene-art scene-art--photo"><img src="images/photo/photo-operator.jpg" alt="相談窓口のオペレーターが、ヘッドセットで明るく相談に応じている様子" width="1200" height="600" loading="lazy" style="object-position:70% 40%"></div>
-        <p class="scene-tag">02 ／ 福利厚生コンテンツ</p>
-        <h3>従業員が使える<br>健康の窓口を、10種そろえる。</h3>
+        <p class="scene-tag">02 ／ 担当コンサルタントの伴走</p>
+        <h3>認定取得をめざして、<br>オンラインで伴走します。</h3>
         <ul class="ticks">
-          <li>保健師・産業医・カウンセラーに相談できる</li>
-          <li>ハラスメント窓口など義務化された体制もカバー</li>
-          <li>外部に頼めば月3万円前後かかる窓口もプランに含む</li>
+          <li>担当コンサルタントを選定し、伴走支援を開始</li>
+          <li>訪問はせず、オンラインで完結</li>
         </ul>
       </article>
       <article class="scene reveal">
         <div class="scene-art scene-art--photo"><img src="images/photo/photo-blueprint-team.jpg" alt="建設現場で図面を囲み、ベテランと若手が一緒に計画を確認している様子" width="1200" height="675" loading="lazy"></div>
-        <p class="scene-tag">03 ／ 助成金・奨励金の情報</p>
-        <h3>使える助成金を、<br>毎月こちらから届ける。</h3>
+        <p class="scene-tag">03 ／ 認定の、その先へ</p>
+        <h3>背伸びをせず、<br>長く続く健康づくりを。</h3>
         <ul class="ticks">
-          <li>全国の最新の補助金・助成金情報を毎週配信</li>
-          <li>月に一度の面談で、御社が使える制度を選定</li>
-          <li>申請は提携の社会保険労務士をご紹介</li>
+          <li>認定を取って終わりにしない</li>
+          <li>無理のない範囲で、健康的な職場を保ち続ける</li>
+          <li>ウェルビーイング経営への発展をめざす</li>
         </ul>
       </article>
     </div>
-
-    <!-- 福利厚生10種 -->
-    <h3 class="h3 reveal" style="margin-top:clamp(72px,9vw,112px)">プランに含まれる、健康づくりの福利厚生<em>10種</em></h3>
-    <div class="chips stagger" style="margin-top:24px" aria-label="導入できる福利厚生10種">
-      <div class="chip" style="--i:0"><b>01</b><span>オンライン診療</span><small>LINEから予約、待ち時間なし</small></div>
-      <div class="chip" style="--i:1"><b>02</b><span>健康コンテンツ配信</span><small>睡眠・腰痛・禁煙・メンタルなど</small></div>
-      <div class="chip" style="--i:2"><b>03</b><span>ライブ配信セミナー</span><small>専門家の話をオンラインで</small></div>
-      <div class="chip" style="--i:3"><b>04</b><span>キャリア相談</span><small>45分のオンライン面談（初回無料）</small></div>
-      <div class="chip" style="--i:4"><b>05</b><span>保健師の健康相談窓口</span><small>健診結果や体の不安を相談</small></div>
-      <div class="chip" style="--i:5"><b>06</b><span>ハラスメント相談窓口</span><small>2022年から中小企業も設置義務</small></div>
-      <div class="chip" style="--i:6"><b>07</b><span>ストレスチェック</span><small>実施から職場改善まで</small></div>
-      <div class="chip" style="--i:7"><b>08</b><span>産業医との連携</span><small>不調者・休職・復職の相談</small></div>
-      <div class="chip" style="--i:8"><b>09</b><span>仕事と介護の両立相談</span><small>介護離職を防ぐ窓口</small></div>
-      <div class="chip" style="--i:9"><b>10</b><span>健康診断データの活用</span><small>会社全体と個人のリスクを見える化</small></div>
-    </div>
+    <!-- 要差替: 具体的な支援メニュー（関連サービス・周辺コンテンツ）は、提供主体・取次範囲の確認後に追加 -->
   </div>
 </section>
 
@@ -414,42 +478,55 @@
         <figcaption>人を大切にする会社に、人は集まる。</figcaption>
       </figure>
     </div>
-    <!-- 要確認: 建設業の事業者数・従事者数（資料では約50万社・500万人） -->
+    <!-- 事業者数・従事者数（旧版の約50万社・500万人）は、出典を確認できるまで外した -->
     <div class="voices stagger">
       <figure class="voice" style="--i:0">
-        <blockquote><b>専門工事会社にこそ、届けたい。</b>建設業は約50万社・500万人が働く産業で、その多くは設備・電気・防水などの一次・二次下請の専門工事会社です。情報が届きにくいこの層に向けて、わかりやすく発信していきます。</blockquote>
-        <figcaption>約50万社・500万人の産業</figcaption>
+        <blockquote><b>専門工事会社にこそ、届けたい。</b>現場を支えているのは、設備・電気・防水などの専門工事会社です。健康経営の情報が届きにくいこの層に向けて、わかりやすく発信していきます。</blockquote>
+        <figcaption>中小の工事店から</figcaption>
       </figure>
       <figure class="voice" style="--i:1">
         <blockquote><b>安全と健康を、ひとつの仕組みに。</b>長時間労働、高所や暑熱の現場、人手不足。建設業の健康課題は安全の課題と地続きです。現場の実情に合わせて、無理なく続く体制を一緒につくります。</blockquote>
         <figcaption>現場目線の体制づくり</figcaption>
       </figure>
       <figure class="voice" style="--i:2">
-        <blockquote><b>背伸びをしない、小さな会社の健康経営。</b>大企業のような制度をいきなり整える必要はありません。従業員10人未満の会社でも、まずは健康宣言と身近な相談窓口から。経営者の意識が変われば、会社は変わります。</blockquote>
-        <figcaption>10人未満の会社から</figcaption>
+        <blockquote><b>背伸びをしない、小さな会社の健康経営。</b>大企業のような制度をいきなり整える必要はありません。従業員が1名でもいれば、健康経営に取り組めます。建設業以外の企業さまも、お気軽にご相談ください。</blockquote>
+        <figcaption>全業種・1名から</figcaption>
       </figure>
     </div>
-
-    <!-- 要確認: 特典の内容・数量・期間。「エアゾール消火器」は正式には「エアゾール式簡易消火具」 -->
-    <div class="callout reveal">
-      <span class="callout-tag">申込特典</span>
-      <div>
-        <h3>リチウムイオンバッテリー火災の啓発ポスター（データ）と、エアゾール式簡易消火具を1本進呈。</h3>
-        <p>現場や事務所で増えている充電式工具・モバイルバッテリーの発火事故に備えて、「健康経営 × 防災」の第一歩をお届けします。お申し込みいただいた事業所が対象です。</p>
-      </div>
-    </div>
+    <!-- 旧版の「申込特典（啓発ポスター・エアゾール式簡易消火具）」は、内容・期間の確認が取れるまで外した -->
   </div>
 </section>
 
 <!-- 文字マーキー②（中盤） -->
 <div class="marquee" aria-hidden="true">
   <div class="mq-row mq-row--fill js-marquee" data-speed="42">
-    <div class="mq-track"><div class="mq-group"><span>人を大切にする会社に、人は集まる</span><i>◆</i><span>入札加点</span><i>◆</i><span>金利優遇</span><i>◆</i></div></div>
+    <div class="mq-track"><div class="mq-group"><span>人を大切にする会社に、人は集まる</span><i>◆</i><span>現場の健康を、会社の仕組みに</span><i>◆</i></div></div>
   </div>
   <div class="mq-row mq-row--line js-marquee" data-speed="36" data-reverse>
-    <div class="mq-track"><div class="mq-group"><span>採用力</span><i>◆</i><span>定着率</span><i>◆</i><span>企業ブランド</span><i>◆</i><span>安全と健康を、ひとつの仕組みに</span><i>◆</i></div></div>
+    <div class="mq-track"><div class="mq-group"><span>無理なく</span><i>◆</i><span>着実に</span><i>◆</i><span>長く続ける</span><i>◆</i><span>安全と健康を、ひとつの仕組みに</span><i>◆</i></div></div>
   </div>
 </div>
+
+<!-- 7.5 健康経営からウェルビーイング経営への道筋（指示書 07 の6段階）。
+     サイト説明用の概念図であり、エコステージ協会「ウェルビーイング経営ステージ」の正式な区分ではない（本文にも明記） -->
+<section id="roadmap">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="kicker reveal">ロードマップ</p>
+      <h2 class="h2 reveal">一歩ずつ、<br><em>ウェルビーイング経営</em>へ。</h2>
+      <p class="h-sub reveal">認定の取得は、道のりの途中にある一つのステップです。</p>
+    </div>
+    <ol class="steps steps--3 stagger">
+      <li class="step" style="--i:0"><span class="no">STEP 01</span><h3>健康経営を知る</h3><p>健康経営とは何か、なぜ今取り組むのかを理解します。</p></li>
+      <li class="step" style="--i:1"><span class="no">STEP 02</span><h3>現状を把握し、課題を整理する</h3><p>会社の状況と、いまの取り組みを確かめます。</p></li>
+      <li class="step" style="--i:2"><span class="no">STEP 03</span><h3>健康経営に取り組む</h3><p>無理のない範囲で、できることから始めます。</p></li>
+      <li class="step" style="--i:3"><span class="no">STEP 04</span><h3>健康経営優良法人の認定をめざす</h3><p>取り組みを形にして、認定の申請に臨みます。</p></li>
+      <li class="step" style="--i:4"><span class="no">STEP 05</span><h3>健康的な職場を保ち、改善する</h3><p>認定を取って終わりにせず、続けながら見直します。</p></li>
+      <li class="step" style="--i:5"><span class="no">STEP 06</span><h3>ウェルビーイング経営へ</h3><p>企業と従業員がともに健やかに成長できる経営へ広げます。</p></li>
+    </ol>
+    <p class="note reveal" style="margin-top:32px">※この6段階は、本プロジェクトの考え方を説明するための目安です。一般社団法人エコステージ協会の「ウェルビーイング経営ステージ」の区分とは異なります。</p>
+  </div>
+</section>
 
 <!-- 8. 認定の先：ウェルビーイング経営ステージ -->
 <section id="wellbeing">
@@ -458,14 +535,75 @@
       <p class="kicker reveal">認定のその先へ</p>
       <h2 class="h2 reveal">健康経営から、<br><em>ウェルビーイング経営</em>へ。</h2>
       <p class="h-sub reveal">認定はゴールではなく、人と会社がともに伸びる経営への入口です。</p>
-      <!-- 要確認: ISO 25554 の発行時期、認証制度の運営団体名（資料では一般社団法人エコステージ協会）と開始時期 -->
-      <p class="lead reveal" style="margin-top:28px">国の政策は、病気を防ぐ「健康管理」から、社員の幸福度や創造性を引き出す「ウェルビーイング」へ進んでいます。日本が主導した国際規格ISO 25554（2024年11月発行）を土台に、企業の取り組みを段階的に評価する「ウェルビーイング経営ステージ」の第三者認証も2026年から本格的に動き出しました。健康経営優良法人の認定は、その最初の土台になります。</p>
+      <!-- 確認済み（2026-12-17）: 一般社団法人エコステージ協会「ウェルビーイング経営ステージ」ページの記載のみ。
+           要確認（12/24 面談）: 各ステージの正式名称と内容（協会サイトでは画像のみ）、開始時期、健康経営優良法人との関係の書き方 -->
+      <p class="lead reveal" style="margin-top:28px">一般社団法人エコステージ協会の「ウェルビーイング経営ステージ」は、企業の取り組みを5つのステージで段階的に評価する、マネジメントシステムと第三者認証の制度です。評価員が方向性を助言して成果を評価し、学識経験者などによる第三者評価委員会が精査します。<a class="src-link" href="https://www.ecostage.org/well-being-keiei.html" target="_blank" rel="noopener">出典：エコステージ協会</a></p>
     </div>
     <ol class="steps steps--3 stagger">
-      <li class="step" style="--i:0"><span class="no">第1段階</span><h3>法令を守り、基礎を固める</h3><p>安全衛生管理の徹底、定期健診の受診100%、長時間労働の是正。まずは「守り」の土台から。</p></li>
-      <li class="step" style="--i:1"><span class="no">第2段階</span><h3>健康経営を本格的に実践する</h3><p>健康づくりの責任者を置き、ストレスチェックやメンタルヘルス対策を回していく段階。健康経営優良法人の認定はここで得られます。</p></li>
-      <li class="step" style="--i:2"><span class="no">第3〜第5段階</span><h3>ウェルビーイング経営へ広げる</h3><p>ワークライフバランス、心理的に安心して働ける職場、学び直しやキャリア形成。人と会社がともに成長する経営へ。</p></li>
+      <li class="step" style="--i:0"><span class="no">ステージ1</span><h3>ウェルビーイング経営の導入</h3><p>ウェルビーイング経営に取り組み始める段階です。</p></li>
+      <li class="step" style="--i:1"><span class="no">ステージ2</span><h3>労働安全衛生の仕組みを整える</h3><p>労働安全衛生マネジメントシステムの国際規格 ISO45001 の要求事項を、すべて含む段階です。</p></li>
+      <li class="step" style="--i:2"><span class="no">ステージ3〜5</span><h3>健康経営などの成果へ広げる</h3><p>健康経営などのパフォーマンスの要求事項も取り入れ、ステージ5では「ガバナンスシステムの構築とCSRの実現」へ。</p></li>
     </ol>
+  </div>
+</section>
+
+<!-- 8.5 関連するご案内（クライアント提示の15項目「関連サービス：建設AI・Eラーニング・オンラインセミナー等」）。
+     要確認: 各サービスの提供元の正式名称と、本プロジェクトの役割（取次など）の表記・掲載許可。
+     各サービスは提供元が提供するもの。本プロジェクトがすべてを直接提供しているように書かない -->
+<section id="related">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="kicker reveal">関連するご案内</p>
+      <h2 class="h2 reveal">健康経営とあわせて、<br><em>現場の仕事と学び</em>にも。</h2>
+      <p class="h-sub reveal">関係する組織と連携して、次のようなサービスもご案内しています。</p>
+    </div>
+    <div class="scenes scenes--3">
+      <article class="scene reveal">
+        <p class="scene-tag">01 ／ 建設AI</p>
+        <h3>建設業の仕事に、<br>AIのツールを。</h3>
+        <p>建設業の業務に役立つAI・クラウドのツールをご案内します。</p>
+      </article>
+      <article class="scene reveal">
+        <p class="scene-tag">02 ／ Eラーニング</p>
+        <h3>社内の学びを、<br>好きな時間に。</h3>
+        <p>社員の研修などに使えるEラーニングをご案内します。</p>
+      </article>
+      <article class="scene reveal">
+        <p class="scene-tag">03 ／ オンラインセミナー</p>
+        <h3>移動なしで参加できる、<br>オンラインのセミナー。</h3>
+        <p>オンラインで参加できるセミナーをご案内します。</p>
+      </article>
+    </div>
+    <p class="note reveal" style="margin-top:28px">※各サービスは、それぞれの提供元が提供します。内容や条件は、お問い合わせのうえご確認ください。</p>
+  </div>
+</section>
+
+<!-- 8.6 募集（クライアント提示の15項目「ウェルビーイング経営ステージ評価員・チャレンジ企業募集」）。
+     要確認（12/24 面談）: 応募の条件・費用・研修の有無、「チャレンジ企業」の正式な呼び方と定義。
+     エコステージ協会のサイトでは、評価員は2日間の研修受講・登録料・評価機関への所属が条件と書かれているが、本プロジェクトの募集条件として載せてよいか未確認のため本文には書いていない -->
+<section id="recruit">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="kicker reveal">募集</p>
+      <h2 class="h2 reveal">ウェルビーイング経営<wbr>ステージの<br><em>評価員</em>と<em>チャレンジ企業</em>を<br>募集しています。</h2>
+    </div>
+    <div class="scenes">
+      <article class="scene reveal">
+        <p class="scene-tag">評価員の募集</p>
+        <h3>企業の取り組みに、<br>助言し、評価する人を。</h3>
+        <p>ウェルビーイング経営ステージでは、評価員が企業の取り組みの方向性を助言し、成果を評価します。この評価員を募集しています。</p>
+      </article>
+      <article class="scene reveal">
+        <p class="scene-tag">チャレンジ企業の募集</p>
+        <h3>ウェルビーイング経営に、<br>挑戦する会社を。</h3>
+        <p>ウェルビーイング経営ステージに取り組む企業を募集しています。</p>
+      </article>
+    </div>
+    <p class="note reveal" style="margin-top:28px">※応募の条件や手続きは、お問い合わせフォームで「評価員募集について」または「チャレンジ企業募集について」を選んでお尋ねください。</p>
+    <div class="kv-cta reveal" style="margin-top:28px">
+      <a class="btn btn--accent" href="#contact" data-inquiry="evaluator">評価員募集について問い合わせる <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href="#contact" data-inquiry="challenge">チャレンジ企業募集について問い合わせる</a>
+    </div>
   </div>
 </section>
 
@@ -473,60 +611,16 @@
 <section id="price">
   <div class="inner">
     <div class="sec-head">
-      <p class="kicker reveal">費用</p>
-      <h2 class="h2 reveal">認定取得までのフルサポートを、<br><em>明快な料金</em>で。</h2>
-      <p class="h-sub reveal">着手から認定まで、かかる費用を最初にすべてお伝えします。</p>
+      <p class="kicker reveal">費用について</p>
+      <h2 class="h2 h2--sm reveal">料金は、<br>現在掲載の準備中です。</h2>
+      <p class="h-sub reveal">お問い合わせフォームから、お気軽にお尋ねください。</p>
     </div>
-    <!-- 要確認: 着手金25万円とプラン総額70万円の関係（内訳か別建てか）、税込/税別の表記 -->
-    <div class="plans stagger">
-      <article class="plan" style="--i:0">
-        <h3>着手プラン</h3><p class="for">まずはプロジェクトを始める</p>
-        <p class="price">250,000<span class="yen">円</span><small>（税別）</small></p>
-        <ul><li>申請入力窓口の開設</li><li>提携社会保険労務士事務所との連携開始</li><li>申込特典（啓発ポスター・簡易消火具）</li></ul>
-        <a class="btn" href="#contact">相談する</a>
-      </article>
-      <article class="plan plan--main" style="--i:1">
-        <h3>伴走プラン</h3><p class="for">認定取得まで伴走するプラン</p>
-        <p class="price">700,000<span class="yen">円</span><small>／初回1年</small></p>
-        <ul><li>申請書類70部以上の作成代行</li><li>福利厚生コンテンツ10種</li><li>助成金・奨励金の情報提供（毎週・毎月）</li><li>1年で認定に届かない場合も、認定まで継続支援</li></ul>
-        <a class="btn btn--accent" href="#contact">無料で相談する</a>
-      </article>
-      <article class="plan" style="--i:2">
-        <h3>東京都の加算</h3><p class="for">東京都に所在地がある法人</p>
-        <p class="price">＋100,000<span class="yen">円</span></p>
-        <ul><li>健康保険組合連合会東京連合会の認定（銀の認定）の取得支援</li><li>約6か月の取り組み期間を伴走</li><li>東京都の奨励金のご提案</li></ul>
-        <a class="btn" href="#contact">相談する</a>
-      </article>
-    </div>
-    <p class="note reveal" style="margin-top:28px;line-height:2">※認定取得支援の一般的な相場は、従業員10人未満の会社で年間80万円前後です。<br>※本プロジェクトの過程で職場環境を整えることで、助成金・奨励金を受け取れる場合があり、費用負担を大きく抑えられる可能性があります（受給を保証するものではありません）。<br>※助成金・補助金は、情報提供と社会保険労務士のご紹介までが本サービスの範囲です。申請手続きはご紹介先の社労士と直接ご対応ください。</p>
-  </div>
-</section>
-
-<!-- 10. 活用できる助成金・奨励金 -->
-<section id="subsidy" style="padding-top:0">
-  <div class="inner">
-    <div class="sec-head">
-      <p class="kicker reveal">助成金・奨励金</p>
-      <h2 class="h2 h2--sm reveal">プロジェクトと組み合わせやすい、<br>主な助成金・奨励金。</h2>
-      <p class="h-sub reveal">職場環境を整えることで、対象になる場合があります。</p>
-    </div>
-    <div class="callout reveal" style="margin:0 0 clamp(40px,5vw,64px)">
-      <span class="callout-tag">社労士提携</span>
-      <div>
-        <h3>助成金の申請は、提携の社会保険労務士がサポートします。</h3>
-        <p>使える制度の選定は毎月の面談で私たちが、申請の手続きは提携の社会保険労務士が担当します。健康づくりと働きやすい職場づくりを、専門家と連携して進めます。</p>
-      </div>
-    </div>
-    <!-- 要確認: 各制度の年度・支給額・受付期間（年度ごとに変わる） -->
+    <!-- 要差替: 料金・初回相談の条件・税込/税別の表記（ヒアリングシート No.13：表記方法は協議のうえ決定）。
+         旧版の「着手プラン25万円／伴走プラン70万円／東京都＋10万円」と助成金の表は、確認が取れるまで外した -->
     <table class="table reveal">
-      <tr><th>魅力ある職場づくり<br>推進奨励金</th><td>東京都の中小企業／110万〜230万円<small>専門家の派遣を受け、柔軟な働き方や賃上げなど働きがいを高める取り組みを2つ以上実施した企業が対象。</small></td></tr>
-      <tr><th>働きやすい職場環境づくり<br>推進奨励金</th><td>東京都の中小企業／100万〜200万円<small>育児・介護・病気治療と仕事の両立を支える制度を整えた企業が対象。例年6月ごろからエントリー。</small></td></tr>
-      <tr><th>両立支援等助成金<br>（介護離職防止支援）</th><td>全国／40万〜85万円<small>介護休業の取得・職場復帰や、介護と両立できる制度の利用を支援した場合。</small></td></tr>
-      <tr><th>両立支援等助成金<br>（柔軟な働き方選択制度等）</th><td>全国／1人20万〜25万円（年度5人まで）<small>テレワークや時差出勤など、柔軟な働き方の制度を2つ以上導入して利用された場合。</small></td></tr>
-      <tr><th>両立支援等助成金<br>（不妊治療・女性の健康課題）</th><td>全国／30万円<small>不妊治療や月経・更年期の症状に対応する両立制度を整え、利用された場合。</small></td></tr>
-      <tr><th>人材確保等支援助成金</th><td>全国／コースにより異なる<small>職場環境の整備で離職率の改善に取り組んだ場合など。</small></td></tr>
+      <tr><th>本プロジェクトの料金</th><td>掲載準備中<small>お問い合わせいただいた内容に合わせてご案内します。</small></td></tr>
+      <tr><th>健康経営優良法人の<br>認定申請料（参考）</th><td>中小規模法人部門 16,500円（税込）／件<small>健康経営優良法人2027の場合。申請料は認定事務局に支払うもので、本プロジェクトの料金とは別です。<a href="https://kenko-keiei.jp/application/sme/" target="_blank" rel="noopener">出典：ACTION!健康経営</a></small></td></tr>
     </table>
-    <p class="note reveal" style="margin-top:20px">※東京都の法人は都の奨励金、東京都以外の法人は雇用保険を財源とする国の助成金を中心にご提案します。制度の内容は年度により変わります。</p>
   </div>
 </section>
 
@@ -537,13 +631,13 @@
   <div class="inner">
     <div class="flow-head">
       <div class="sec-head">
-        <p class="kicker reveal">認定までの流れ</p>
-        <h2 class="h2 reveal"><em>4つの手順</em>で、<br>認定まで進みます。</h2>
-        <p class="h-sub reveal">申請は年に一度。早めに準備を始めるほど、確実に間に合います。</p>
+        <p class="kicker reveal">支援開始までの流れ</p>
+        <h2 class="h2 reveal">お問い合わせから、<br><em>伴走支援</em>の開始まで。</h2>
+        <p class="h-sub reveal">手続きはお問い合わせフォームから。訪問はなく、オンラインで進みます。</p>
       </div>
       <div class="device reveal">
-        <div class="app" role="img" aria-label="認定取得までの進み方の例：健康宣言と体制づくりが完了し、申請書類の作成を代行中。翌年3月に認定。">
-          <div class="app-top" aria-hidden="true"><span>認定取得までの進み方（例）</span><b>伴走中</b></div>
+        <div class="app" role="img" aria-label="支援開始までの進み方の例：お問い合わせと現状ヒアリングが完了し、正式申し込みの段階。次に担当コンサルタントが決まり、伴走支援が始まる。">
+          <div class="app-top" aria-hidden="true"><span>支援開始までの進み方（例）</span><b>手続き中</b></div>
           <div class="ring" aria-hidden="true">
             <svg viewBox="0 0 220 220">
               <defs>
@@ -560,32 +654,40 @@
             <div class="ring-label"><span class="score">3<small style="font-size:.45em;color:var(--ink-2)">/4</small></span><small>段階まで進行</small></div>
           </div>
           <dl class="metrics" aria-hidden="true">
-            <div class="metric"><dt>第1段階・完了 ✓</dt><dd class="ja">健康宣言</dd></div>
-            <div class="metric"><dt>第2段階・完了 ✓</dt><dd class="ja">体制づくり</dd></div>
-            <div class="metric is-now"><dt>第3段階・進行中</dt><dd class="ja">申請（8〜10月）</dd></div>
-            <div class="metric"><dt>第4段階</dt><dd class="ja">認定（翌3月）</dd></div>
+            <div class="metric"><dt>第1段階・完了 ✓</dt><dd class="ja">お問い合わせ</dd></div>
+            <div class="metric"><dt>第2段階・完了 ✓</dt><dd class="ja">現状ヒアリング</dd></div>
+            <div class="metric is-now"><dt>第3段階・進行中</dt><dd class="ja">正式申し込み</dd></div>
+            <div class="metric"><dt>第4段階</dt><dd class="ja">伴走支援の開始</dd></div>
           </dl>
-          <p class="app-msg" aria-hidden="true"><i>担当</i>申請書類の作成はこちらで進めています。社長の健康診断だけ、受診をお願いします。</p>
+          <p class="app-msg" aria-hidden="true"><i>担当</i>お申し込みありがとうございます。担当コンサルタントが決まりしだい、メールでご連絡します。</p>
         </div>
       </div>
     </div>
 
+    <!-- ヒアリングシート No.11 の回答にもとづく。要確認: 「初期対応は数日内」「担当コンサルタントの選定に約1週間」を載せてよいか（現在は日数を出していない） -->
     <ol class="steps stagger">
-      <li class="step" style="--i:0"><span class="no">手順 1</span><h3>無料相談・現状の確認</h3><p>会社の規模や所在地、いまの取り組みをうかがい、認定までの道筋と使える助成金を整理します。</p></li>
-      <li class="step" style="--i:1"><span class="no">手順 2</span><h3>健康宣言・社内説明会</h3><p>経営者の健康宣言をつくり、従業員向けにオンラインで目的と使い方を共有します。</p></li>
-      <li class="step" style="--i:2"><span class="no">手順 3</span><h3>体制づくり・書類作成</h3><p>福利厚生や相談窓口を導入し、認定要件を満たす状態へ。申請書類は私たちが作成します。</p></li>
-      <li class="step" style="--i:3"><span class="no">手順 4</span><h3>申請（8〜10月）→ 認定（翌3月）</h3><p>例年8月中旬〜10月中旬に申請し、翌年3月ごろに認定が発表されます。東京都の法人は先に銀の認定を取得します。</p></li>
+      <li class="step" style="--i:0"><span class="no">STEP 01</span><h3>お問い合わせ</h3><p>お問い合わせフォームからご連絡ください。</p></li>
+      <li class="step" style="--i:1"><span class="no">STEP 02</span><h3>現状のヒアリング</h3><p>会社の情報と、いまの状況をうかがいます。</p></li>
+      <li class="step" style="--i:2"><span class="no">STEP 03</span><h3>事前のやり取り</h3><p>メール・電話・オンラインミーティング・オンラインセミナーから、ご希望の方法で。</p></li>
+      <li class="step" style="--i:3"><span class="no">STEP 04</span><h3>初期対応</h3><p>ご相談の内容に合わせて、最初のご案内をします。</p></li>
+      <li class="step" style="--i:4"><span class="no">STEP 05</span><h3>正式申し込み</h3><p>申請フォームに入力して、お申し込みください。</p></li>
+      <li class="step" style="--i:5"><span class="no">STEP 06</span><h3>担当コンサルタントの選定</h3><p>御社を担当するコンサルタントを決めます。</p></li>
+      <li class="step" style="--i:6"><span class="no">STEP 07</span><h3>伴走支援の開始</h3><p>担当コンサルタントと、オンラインで取り組みを進めます。</p></li>
     </ol>
+    <div class="kv-cta reveal" style="margin-top:48px">
+      <a class="btn btn--accent" href="#contact" data-inquiry="meeting">オンラインミーティングを希望する <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href="#contact" data-inquiry="apply">正式申し込みについて相談する</a>
+    </div>
   </div>
 </section>
 
 <!-- 文字マーキー③（終盤） -->
 <div class="marquee" aria-hidden="true">
   <div class="mq-row mq-row--fill js-marquee" data-speed="44">
-    <div class="mq-track"><div class="mq-group"><span>健康経営から、ウェルビーイング経営へ</span><i>◆</i><span>まずは無料相談から</span><i>◆</i></div></div>
+    <div class="mq-track"><div class="mq-group"><span>健康経営から、ウェルビーイング経営へ</span><i>◆</i><span>まずはお問い合わせから</span><i>◆</i></div></div>
   </div>
   <div class="mq-row mq-row--line js-marquee" data-speed="36" data-reverse>
-    <div class="mq-track"><div class="mq-group"><span>申請は年に一度</span><i>◆</i><span>早めの準備が、確実な認定へ</span><i>◆</i><span>申請から認定まで伴走</span><i>◆</i></div></div>
+    <div class="mq-track"><div class="mq-group"><span>経営者が、ひとりで抱えこまない</span><i>◆</i><span>オンラインで伴走</span><i>◆</i><span>健康経営の、その先へ</span><i>◆</i></div></div>
   </div>
 </div>
 
@@ -595,15 +697,17 @@
     <div class="sec-head">
       <p class="kicker reveal">よくある質問</p>
       <h2 class="h2 reveal">よくいただく<em>ご質問</em>。</h2>
-      <p class="h-sub reveal">ここにない疑問も、無料相談でお気軽にお尋ねください。</p>
+      <p class="h-sub reveal">ここにない疑問も、お問い合わせフォームからお気軽にお尋ねください。</p>
     </div>
+    <!-- 回答はヒアリングシートの回答（No.06・07）と公的機関・関係団体の公開情報で確認できたものだけ。
+         正式な回答はクライアント確認後に確定（ヒアリングシート No.15）。構造化データ（FAQPage）は確定後に入れる -->
     <div class="faq reveal">
-      <details><summary>従業員が数名の会社でも申請できますか？</summary><p class="a">できます。中小規模法人部門があり、認定企業の約3分の2は従業員50名未満の会社です。小さな会社でも、健康宣言と身近な相談窓口づくりから無理なく始められます。</p></details>
-      <details><summary>申請から認定まで、どれくらいかかりますか？</summary><p class="a">申請は毎年8月中旬から10月中旬ごろに受け付けられ、認定は翌年3月ごろに発表されます。東京都の法人は、先に健康保険組合連合会東京連合会の認定（約6か月の取り組み）を経てから申請します。</p></details>
-      <details><summary>申請書類は自社で作る必要がありますか？</summary><p class="a">申請に必要な70部以上の書類は、私たちが作成を代行します。経営者ご自身の健康診断の受診など、御社でしかできない手続きのみお願いしています。</p></details>
-      <details><summary>費用の負担を抑える方法はありますか？</summary><p class="a">プロジェクトを通じて職場環境や制度を整えることで、助成金・奨励金の対象になる場合があります。毎月の面談で使える制度をご提案し、申請は提携の社会保険労務士をご紹介します（受給を保証するものではありません）。</p></details>
-      <details><summary>2028年の義務化とは、どういうことですか？</summary><p class="a">これまで従業員50人以上の事業場に義務づけられていたストレスチェックが、法改正により50人未満の事業場にも広がる予定です。本プロジェクトでは、ストレスチェックの実施から結果を職場改善に活かすところまで支援します。</p></details>
-      <details><summary>「ウェルビーイング経営ステージ」とは何ですか？</summary><p class="a">従業員とその家族の安全・健康・幸福を経営の中心に置く取り組みを、段階的に評価する第三者認証の仕組みです。健康経営優良法人の認定はその土台にあたり、認定後もステップアップを支援します。</p></details>
+      <details><summary>建設業以外の会社でも相談できますか？</summary><p class="a">はい。本プロジェクトは建設業に重点を置いていますが、全業種を対象としています。建設業以外の企業さまも、お気軽にご相談ください。</p></details>
+      <details><summary>従業員が1名の会社でも相談できますか？</summary><p class="a">はい。従業員が1名でもいれば、健康経営の取り組みの対象になります。企業の規模を問わず、ご相談いただけます。</p></details>
+      <details><summary>訪問してもらえますか？オンラインで受けられますか？</summary><p class="a">基本的に訪問はせず、オンラインで完結する方法で支援します。伴走支援が始まると、担当コンサルタントとお電話でやり取りすることもあります。</p></details>
+      <details><summary>健康経営優良法人の申請は、いつ受け付けていますか？</summary><p class="a">健康経営優良法人2027（中小規模法人部門）の申請は、2026年8月17日から10月16日まで受け付けられました。認定は2027年3月に発表される予定です。次回の受付時期は、認定事務局の発表をご確認ください。<a href="https://kenko-keiei.jp/application/sme/" target="_blank" rel="noopener">出典：ACTION!健康経営</a></p></details>
+      <details><summary>2028年のストレスチェック義務化とは、どういうことですか？</summary><p class="a">2025年5月に公布された改正労働安全衛生法により、2028年4月1日から、労働者50人未満の事業場にもストレスチェックの実施が義務づけられます。<a href="https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei12/" target="_blank" rel="noopener">出典：厚生労働省</a></p></details>
+      <details><summary>「ウェルビーイング経営ステージ」とは何ですか？</summary><p class="a">一般社団法人エコステージ協会による、マネジメントシステムと第三者認証の制度です。企業の取り組みを5つのステージで段階的に評価します。<a href="https://www.ecostage.org/well-being-keiei.html" target="_blank" rel="noopener">出典：エコステージ協会</a></p></details>
     </div>
   </div>
 </section>
@@ -614,29 +718,25 @@
     <div>
       <p class="kicker reveal">最新情報</p>
       <h2 class="h2 h2--sm reveal">お知らせ</h2>
-      <!-- 要差替: お知らせ本文・日付 -->
+      <!-- 要差替: お知らせ本文・日付。旧版の「2027の申請に向けた募集開始」（申請は2026年10月に締切済み）と「申込特典」は外した -->
       <ul class="news stagger" style="margin-top:36px">
-        <li style="--i:0"><time datetime="2026-12-09">2026.12.09</time><a href="#">健康経営プロジェクト特設サイトを公開しました</a></li>
-        <li style="--i:1"><time datetime="2026-12-09">2026.12.09</time><a href="#">健康経営優良法人2027の申請に向けた参加企業の募集を開始しました</a></li>
-        <li style="--i:2"><time datetime="2026-12-09">2026.12.09</time><a href="#">お申し込み特典「リチウムイオンバッテリー火災対策セット」のご案内</a></li>
+        <li style="--i:0"><time datetime="2026-12-17">2026.12.17</time><span>健康経営推進プロジェクトの特設サイト（確認用）を更新しました</span></li>
       </ul>
     </div>
     <div>
       <p class="kicker reveal">運営情報</p>
       <h2 class="h2 h2--sm reveal">運営について</h2>
       <!--
-        要差替: 運営会社名・所在地・電話。
-        要確認: 社内資料に登場する提携先（健康経営コンサル会社、建設業向けクラウド事業者、社労士事務所、
-        スポーツジム・医療福祉の連携パートナー、ウェルビーイング認証団体の後援予定など）は、
-        掲載の可否と契約状況を確認してから社名を出すこと。
+        要差替: 運営体制（関係組織の正式名称と役割の表記）、公開する所在地。
+        ヒアリングシート No.01 の役割分担（プロジェクトリーダー／Web募集主催・取次／西日本募集特約店／各取次店）は、
+        各社の確認と掲載許可が取れてから載せる。問い合わせはフォームに一本化（No.03・05）のため、電話番号は載せない。
       -->
       <table class="table reveal" style="margin-top:36px">
-        <tr><th>プロジェクト名</th><td>建設業の健康経営プロジェクト</td></tr>
-        <tr><th>運営</th><td>株式会社〇〇〇〇（要差替）</td></tr>
-        <tr><th>所在地</th><td>〒000-0000 〇〇県〇〇市〇〇 1-2-3（要差替）</td></tr>
-        <tr><th>事業内容</th><td>健康経営優良法人の認定取得支援／建設分野の技術コンサルティング（無機質系コーティングによる長寿命化、防災・減災技術）</td></tr>
-        <tr><th>連携</th><td>健康経営コンサルティング会社、社会保険労務士事務所、医療・福祉・スポーツの専門パートナー</td></tr>
-        <tr><th>電話</th><td><a href="tel:0000000000">00-0000-0000</a>（平日 9:00–18:00・要差替）</td></tr>
+        <tr><th>プロジェクト名</th><td>健康経営推進プロジェクト</td></tr>
+        <tr><th>運営体制</th><td>関係組織の正式な表記を確認中です</td></tr>
+        <tr><th>対象</th><td>建設業の中小零細企業・工事店を中心に、全業種の企業（従業員1名から）</td></tr>
+        <tr><th>支援の方法</th><td>オンライン（訪問なし）</td></tr>
+        <tr><th>お問い合わせ</th><td><a href="#contact">お問い合わせフォーム</a>から受け付けています</td></tr>
       </table>
     </div>
   </div>
@@ -648,20 +748,28 @@
     <div>
       <p class="kicker reveal">お問い合わせ</p>
       <h2 class="h2 reveal">健康経営の第一歩を、<br><em>ご一緒に。</em></h2>
-      <p class="h-sub reveal" style="color:#eef0ea">ご相談は無料です。認定に間に合うか、まずはお確かめください。</p>
-      <p class="lead reveal">認定取得のご相談、資料のご請求、募集にご協力いただける設計事務所・コンサルタントの方もこちらから。2営業日以内に担当者よりご連絡します。</p>
-      <p class="contact-tel reveal">お電話でのご相談（平日 9:00–18:00）<a href="tel:0000000000">00-0000-0000</a></p>
+      <p class="h-sub reveal" style="color:#eef0ea">何から始めればいいか分からない段階でも、大丈夫です。</p>
+      <p class="lead reveal">健康経営のご相談、資料のご請求、オンラインミーティングのご希望、評価員・チャレンジ企業の募集についてのお問い合わせは、こちらのフォームから。内容を確認のうえ、担当者からご連絡します。</p>
+      <!-- 問い合わせはフォームに一本化（ヒアリングシート No.03・05）。返信の目安（旧版「2営業日以内」）は確定後に記載 -->
     </div>
-    <!-- 要差替: 送信先。デモでは送信せず thanks.html へ遷移する。公開時は Formspree / Googleフォーム / 自社API 等に接続 -->
-    <form class="form reveal js-form" action="thanks.html" method="post" novalidate>
-      <fieldset class="field">
-        <legend>ご相談の種類<span class="req">必須</span></legend>
-        <div class="radios">
-          <label><input type="radio" name="type" value="certify" checked> 認定取得の相談</label>
-          <label><input type="radio" name="type" value="document"> 資料請求</label>
-          <label><input type="radio" name="type" value="partner"> 募集に協力したい</label>
-        </div>
-      </fieldset>
+    <!-- 要差替: 送信先。data-endpoint に送信先URL（Formspree / Googleフォーム連携 / 自社API 等）を入れると、送信に成功したときだけ thanks.html へ移る。
+         空のあいだはデモとして送信せず thanks.html へ移る。通知先メールアドレスはクライアント確認後に送信サービス側で設定し、このファイルには書かない -->
+    <form class="form reveal js-form" action="thanks.html" method="post" data-endpoint="" novalidate>
+      <div class="field">
+        <label for="f-type">お問い合わせの種別<span class="req">必須</span></label>
+        <select id="f-type" name="inquiry_type" required>
+          <option value="">選択してください</option>
+          <option value="document">資料請求</option>
+          <option value="mail">メールでの相談希望</option>
+          <option value="meeting">オンラインミーティング希望</option>
+          <option value="seminar">オンラインセミナー希望</option>
+          <option value="apply">正式申し込み希望</option>
+          <option value="evaluator">評価員募集について</option>
+          <option value="challenge">チャレンジ企業募集について</option>
+          <option value="other">その他</option>
+        </select>
+        <p class="err" aria-live="polite"></p>
+      </div>
       <div class="field">
         <label for="f-company">会社名</label>
         <input id="f-company" name="company" type="text" autocomplete="organization">
@@ -672,9 +780,25 @@
         <p class="err" aria-live="polite"></p>
       </div>
       <div class="field">
+        <label for="f-role">部署・役職</label>
+        <input id="f-role" name="role" type="text" autocomplete="organization-title">
+      </div>
+      <div class="field">
         <label for="f-email">メールアドレス<span class="req">必須</span></label>
         <input id="f-email" name="email" type="email" autocomplete="email" required>
         <p class="err" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-tel">電話番号<span class="opt">任意</span></label>
+        <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel">
+        <p class="err" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-industry">業種</label>
+        <select id="f-industry" name="industry">
+          <option value="">選択してください</option>
+          <option>建設業（総合工事）</option><option>建設業（専門工事・工事店）</option><option>建設関連業</option><option>建設業以外</option>
+        </select>
       </div>
       <div class="field">
         <label for="f-size">従業員数</label>
@@ -683,16 +807,30 @@
           <option>1〜9名</option><option>10〜49名</option><option>50〜299名</option><option>300名以上</option>
         </select>
       </div>
+      <fieldset class="field">
+        <legend>ご希望の連絡方法</legend>
+        <div class="radios">
+          <label><input type="radio" name="contact_method" value="mail" checked> メール</label>
+          <label><input type="radio" name="contact_method" value="tel"> 電話</label>
+          <label><input type="radio" name="contact_method" value="meeting"> オンラインミーティング</label>
+        </div>
+      </fieldset>
       <div class="field">
         <label for="f-msg">ご相談内容</label>
-        <textarea id="f-msg" name="message" placeholder="例：防水工事の会社で従業員は12名です。来年の申請に間に合うか知りたいです。"></textarea>
+        <textarea id="f-msg" name="message" placeholder="例：防水工事の会社で、従業員は12名です。何から始めればよいか相談したいです。"></textarea>
+      </div>
+      <!-- 迷惑送信対策（ハニーポット）：人には見えない欄。ここに入力があれば送信しない -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="f-website">この欄は空欄のままにしてください</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
       <div class="field">
-        <label class="agree"><input id="f-agree" type="checkbox" name="agree" required> <span><a href="#">プライバシーポリシー</a>に同意します</span></label>
+        <label class="agree"><input id="f-agree" type="checkbox" name="agree" required> <span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します</span></label>
         <p class="err" aria-live="polite"></p>
       </div>
       <button class="btn" type="submit">送信する <span class="arrow" aria-hidden="true">→</span></button>
-      <p class="form-note">※現在は準備中のため、入力内容は送信・保存されません。</p>
+      <p class="form-status" role="alert" aria-live="assertive"></p>
+      <p class="form-note">※従業員の方の健康状態など、個人の健康に関する情報は入力しないでください。<br>※現在は準備中のため、入力内容は送信・保存されません。</p>
     </form>
   </div>
 </section>
@@ -702,29 +840,27 @@
   <div class="inner">
     <div>
       <a class="logo logo--img" href="#top"><img src="images/logo.png" alt="健康経営（トップへ）" width="800" height="219" loading="lazy"></a>
-      <p class="desc">現場を支える人の健康を、会社の信用に変えていく。<br>建設業の健康経営プロジェクト 特設サイト</p>
+      <p class="desc">現場を支える人の健康を、会社の信用に変えていく。<br>健康経営推進プロジェクト 特設サイト</p>
       <p class="sns-label">公式SNS</p>
       <ul class="sns" aria-label="公式SNS">
         <!-- 要差替: 各SNSの公式アカウントURL（現在は準備中のため href="#"） -->
-        <li><a href="#" data-sns-pending aria-label="公式LINE（準備中）" title="公式LINE（準備中）"><svg><use href="#ico-line"/></svg></a></li>
         <li><a href="#" data-sns-pending aria-label="Instagram（準備中）" title="Instagram（準備中）"><svg><use href="#ico-instagram"/></svg></a></li>
         <li><a href="#" data-sns-pending aria-label="TikTok（準備中）" title="TikTok（準備中）"><svg><use href="#ico-tiktok"/></svg></a></li>
         <li><a href="#" data-sns-pending aria-label="YouTube（準備中）" title="YouTube（準備中）"><svg><use href="#ico-youtube"/></svg></a></li>
-        <li><a href="#" data-sns-pending aria-label="X（準備中）" title="X（準備中）"><svg><use href="#ico-x"/></svg></a></li>
-        <li><a href="#" data-sns-pending aria-label="Facebook（準備中）" title="Facebook（準備中）"><svg><use href="#ico-facebook"/></svg></a></li>
+        <li><a href="#" data-sns-pending aria-label="LINE公式アカウント（準備中）" title="LINE公式アカウント（準備中）"><svg><use href="#ico-line"/></svg></a></li>
       </ul>
     </div>
     <div class="footer-links">
-      <div><b>プロジェクト</b><ul><li><a href="#concept">なぜ今なのか</a></li><li><a href="#merit">認定のメリット</a></li><li><a href="#service">支援内容</a></li></ul></div>
-      <div><b>ご支援</b><ul><li><a href="#price">費用と助成金</a></li><li><a href="#flow">認定までの流れ</a></li><li><a href="#faq">よくある質問</a></li></ul></div>
-      <div><b>運営</b><ul><li><a href="#company">運営について</a></li><li><a href="#">プライバシーポリシー</a></li><li><a href="#contact">お問い合わせ</a></li></ul></div>
+      <div><b>プロジェクト</b><ul><li><a href="#about">このプロジェクトについて</a></li><li><a href="#concept">なぜ今なのか</a></li><li><a href="#challenges">建設業の健康課題</a></li><li><a href="#definition">健康経営とは</a></li><li><a href="#merit">認定のメリット</a></li><li><a href="#service">支援内容</a></li><li><a href="#roadmap">ウェルビーイング経営への道筋</a></li><li><a href="#related">関連するご案内</a></li><li><a href="#recruit">評価員・チャレンジ企業の募集</a></li></ul></div>
+      <div><b>ご支援</b><ul><li><a href="#price">費用について</a></li><li><a href="#flow">支援開始までの流れ</a></li><li><a href="#faq">よくある質問</a></li></ul></div>
+      <div><b>運営</b><ul><li><a href="#company">運営について</a></li><li><a href="privacy.html">プライバシーポリシー</a></li><li><a href="#contact">お問い合わせ</a></li></ul></div>
     </div>
   </div>
-  <p class="copy">© 2026 建設業の健康経営プロジェクト</p>
+  <p class="copy">「健康経営®」は、特定非営利活動法人健康経営研究会の登録商標です。<br>© 2026 健康経営推進プロジェクト</p>
 </footer>
 
-<div class="cta-fixed"><a class="btn" href="#contact">無料で相談する</a></div>
+<div class="cta-fixed"><a class="btn" href="#contact">相談する</a></div>
 
-<script src="assets/main.js?v=20261212k"></script>
+<script src="assets/main.js?v=20261217a"></script>
 </body>
 </html>

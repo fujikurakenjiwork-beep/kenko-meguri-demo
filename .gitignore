@@ -2,3 +2,13 @@
 .claude/
 Thumbs.db
 desktop.ini
+
+# 制作用の元素材（日本語名の画像・動画）。サイトで使うのは images/photo・images/*.png（ロゴ等）・movies の変換済みファイルだけ
+images/*.png
+!images/favicon.png
+!images/logo.png
+movies/*.mp4
+!movies/cm-caster-*.mp4
+!movies/intro-cinematic-logo.mp4
+!movies/kenko-keiei-15s.mp4
+!movies/fire-longlife-15s.mp4

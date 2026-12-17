@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 独自ドメインにする場合は URL を差し替える。thanks.html / privacy.html（草案）は noindex のため載せていない -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://fujikurakenjiwork-beep.github.io/kenko-meguri-demo/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+</urlset>
