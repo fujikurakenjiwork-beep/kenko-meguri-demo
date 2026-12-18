@@ -91,22 +91,6 @@
   /* SNS：URL未設定（準備中）のリンクは押してもページ先頭へ飛ばさない */
   document.querySelectorAll('a[data-sns-pending]').forEach(function(a){ a.addEventListener('click', function(ev){ ev.preventDefault(); }); });
 
-  /* 計測：GA4 などを入れたときだけ dataLayer に送る（未導入なら何もしない）。
-     個人情報（名前・メール・電話・相談内容）は送らない。送るのはイベント名と、問い合わせの種別などの区分だけ */
-  function track(name, params){ if (window.dataLayer && window.dataLayer.push) window.dataLayer.push(Object.assign({event: name}, params || {})); }
-
-  /* 問い合わせボタン：data-inquiry の種別をフォームにあらかじめ選ぶ。
-     ほかのページや SNS からは index.html?inquiry=document#contact のように種別を渡せる */
-  var typeSelect = document.getElementById('f-type');
-  function presetInquiry(v){
-    if (!typeSelect || !v) return;
-    if ([].some.call(typeSelect.options, function(o){ return o.value === v; })) typeSelect.value = v;
-  }
-  try { presetInquiry(new URLSearchParams(location.search).get('inquiry')); } catch(e) {}
-  document.querySelectorAll('a[data-inquiry]').forEach(function(a){ a.addEventListener('click', function(){
-    presetInquiry(a.dataset.inquiry); track('cta_click', {inquiry_type: a.dataset.inquiry});
-  }); });
-
   /* アンカー：固定ヘッダー分ずらす＋メニューを閉じる */
   document.querySelectorAll('a[href^="#"]:not([data-sns-pending])').forEach(function(a){ a.addEventListener('click', function(ev){
     var id=a.getAttribute('href'); if(id.length<2) return; var el=document.querySelector(id); if(!el) return;
@@ -301,13 +285,9 @@
     }
   }
 
-  /* フォーム：バリデーション → 送信 → 成功したときだけ thanks.html へ。
-     data-endpoint が空のあいだはデモとして送信せずに thanks.html へ移る（要差替） */
+  /* フォーム：簡易バリデーション → thanks.html（デモのため送信しない／要差替） */
   var form = document.querySelector('.js-form');
   if (form) {
-    var openedAt = Date.now(), started = false;
-    var status = form.querySelector('.form-status'), submitBtn = form.querySelector('button[type=submit]');
-    form.addEventListener('input', function(){ if (!started){ started = true; track('contact_form_start'); } });
     form.addEventListener('submit', function(ev){
       ev.preventDefault();
       var ok = true;
@@ -316,28 +296,11 @@
         field.classList.toggle('is-error', bad); if (err) err.textContent = msg;
         input.setAttribute('aria-invalid', bad); if (bad && ok){ ok=false; input.focus(); }
       }
-      var type = form.querySelector('#f-type'), name = form.querySelector('#f-name'), email = form.querySelector('#f-email'),
-          tel = form.querySelector('#f-tel'), agree = form.querySelector('#f-agree');
-      check(type, type.value ? '' : 'お問い合わせの種別を選んでください');
+      var name = form.querySelector('#f-name'), email = form.querySelector('#f-email'), agree = form.querySelector('#f-agree');
       check(name, name.value.trim() ? '' : 'お名前を入力してください');
       check(email, !email.value.trim() ? 'メールアドレスを入力してください' : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'メールアドレスの形式を確認してください'));
-      check(tel, !tel.value.trim() || /^[0-9０-９\-－()（）+＋\s]{10,}$/.test(tel.value.trim()) ? '' : '電話番号の形式を確認してください');
       check(agree, agree.checked ? '' : 'プライバシーポリシーへの同意が必要です');
-      if (!ok) return;
-
-      /* 迷惑送信：ハニーポットに入力がある、または開いて3秒以内の送信は、送ったように見せて何もしない */
-      if (form.querySelector('#f-website').value || Date.now() - openedAt < 3000) { location.href = 'thanks.html'; return; }
-
-      var endpoint = form.dataset.endpoint, inquiry = type.value;
-      var done = function(){ track('contact_form_submit', {inquiry_type: inquiry}); location.href = 'thanks.html'; };
-      if (!endpoint) { done(); return; }
-      status.textContent = ''; submitBtn.disabled = true;
-      fetch(endpoint, {method: 'POST', body: new FormData(form), headers: {'Accept': 'application/json'}})
-        .then(function(r){ if (!r.ok) throw new Error(r.status); done(); })
-        .catch(function(){
-          submitBtn.disabled = false;
-          status.textContent = '送信できませんでした。時間をおいて、もう一度お試しください。';
-        });
+      if (ok) location.href = 'thanks.html';
     });
   }
 })();

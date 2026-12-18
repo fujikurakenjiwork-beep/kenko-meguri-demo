@@ -1,5 +1,5 @@
 /* =========================================================
-   健康経営推進プロジェクト 特設サイト
+   建設業の健康経営プロジェクト 特設サイト
    トーン: 医療・ウェルネス（生成り × 深緑1色）
    書体: Zen Kaku Gothic New（見出し900・本文400/500）— 英語表記は使わない
    ========================================================= */
@@ -315,7 +315,7 @@ section{background:transparent;position:relative;padding:clamp(88px,12vw,160px) 
 .field{display:grid;gap:8px}
 .field label,.field legend{font-size:13px;letter-spacing:.12em;color:rgba(238,240,234,.8)}
 .req{font-size:10px;letter-spacing:.1em;background:rgba(169,192,179,.25);color:#dfe8e2;padding:1px 8px;border-radius:999px;margin-left:8px}
-.field input[type=text],.field input[type=email],.field input[type=tel],.field textarea,.field select{
+.field input[type=text],.field input[type=email],.field textarea,.field select{
   width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(238,240,234,.16);border-radius:10px;padding:14px 16px;color:#eef0ea;
   transition:border-color 500ms var(--ease),background 500ms var(--ease)}
 .field select option{color:var(--ink)}
@@ -706,26 +706,3 @@ html.has-intro #loading{display:none}
 .cm-loading-text{font:700 12px/1 var(--font-body);letter-spacing:.24em;padding-left:.24em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 @keyframes cmSpin{to{transform:rotate(360deg)}}
 @media (max-width:767px){.cm-spin{width:30px;height:30px}.cm-loading-text{font-size:11px}}
-
-/* =========================================================
-   26. 出典リンク（本文中・注記の中のリンクを、リンクとわかるように）
-   ========================================================= */
-.src-link{display:inline-block;margin-left:.5em;font-size:.82em;letter-spacing:.04em;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.note a,.faq .a a,.table small a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.section-dark .note a{color:#eef0ea}
-
-/* =========================================================
-   27. FVのサブコピー・フォームの追加要素・個人情報保護方針ページ
-   ========================================================= */
-.kv-sub{font-size:clamp(15px,1.5vw,19px);font-weight:700;letter-spacing:.1em;line-height:1.8;margin-top:14px;color:var(--ink)}
-.opt{font-size:10px;letter-spacing:.1em;border:1px solid rgba(238,240,234,.3);color:rgba(238,240,234,.75);padding:0 8px;border-radius:999px;margin-left:8px}
-.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form-status{font-size:13px;color:#f0bba6;min-height:0}
-.form-status:empty{display:none}
-.form .btn[disabled]{opacity:.6;cursor:wait}
-.legal{padding-top:clamp(120px,14vw,180px)}
-.legal .inner{max-width:820px}
-.legal h2{font-size:clamp(18px,1.8vw,22px);font-weight:700;letter-spacing:.06em;margin:48px 0 14px}
-.legal p,.legal li{font-size:15px;line-height:2;color:var(--ink-2)}
-.legal ul{display:grid;gap:4px;padding-left:1.4em;list-style:disc}
-.legal .draft{margin-top:24px;padding:14px 18px;border:1px dashed rgba(var(--accent-rgb),.5);border-radius:10px;font-size:13px;color:var(--ink-2)}
