@@ -97,14 +97,25 @@
     ev.preventDefault(); setMenu(false);
     var y=el.getBoundingClientRect().top+scrollY-(id==='#top'?0:64); scrollTo({top:y, behavior: reduce?'auto':'smooth'}); }); });
 
-  /* スマホ固定CTA：KVを過ぎたら出し、問い合わせ欄では隠す */
+  /* FV写真：写真の上にいる間はヘッダーの帯を透明にする（写真を過ぎたら元の帯に戻す） */
+  var hero = document.querySelector('.kv-hero'), header = document.querySelector('.header');
+  if (hero && header) {
+    var hTick = false;
+    var syncHeader = function(){ hTick = false; header.classList.toggle('is-over-hero', hero.getBoundingClientRect().bottom > header.offsetHeight); };
+    window.addEventListener('scroll', function(){ if (!hTick){ hTick = true; requestAnimationFrame(syncHeader); } }, {passive:true});
+    window.addEventListener('resize', syncHeader);
+    syncHeader();
+  }
+
+  /* スマホ固定CTA：FV写真とKVを過ぎたら出し、問い合わせ欄では隠す */
   var cta = document.querySelector('.cta-fixed'), kv = document.querySelector('.kv'), contact = document.getElementById('contact');
   if (cta && kv && contact) {
-    var vis = {kv:true, contact:false};
+    var vis = {hero:!!hero, kv:true, contact:false};
     var o2 = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.target===kv) vis.kv=e.isIntersecting; if(e.target===contact) vis.contact=e.isIntersecting; });
-      cta.classList.toggle('is-show', !vis.kv && !vis.contact);
+      es.forEach(function(e){ if(e.target===hero) vis.hero=e.isIntersecting; if(e.target===kv) vis.kv=e.isIntersecting; if(e.target===contact) vis.contact=e.isIntersecting; });
+      cta.classList.toggle('is-show', !vis.hero && !vis.kv && !vis.contact);
     }, {threshold:0});
+    if (hero) o2.observe(hero);
     o2.observe(kv); o2.observe(contact);
   }
 

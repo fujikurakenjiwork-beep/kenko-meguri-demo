@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261212h">
+<link rel="stylesheet" href="assets/style.css?v=20261218a">
 <!-- 構造化データ：画面に表示している内容だけを記述する（FAQは #faq の6問と同じ文言。画面のFAQを変えたらここも揃える）。
      関係各社（プロジェクトリーダー・取次店・評価機関など）は、役割表記と掲載許可の確認が取れるまで記述しない。運営者・所在地・電話も確定後に追加 -->
 <script type="application/ld+json">
@@ -163,7 +163,18 @@
 </nav>
 
 <main id="top">
-<!-- 2. KV：h1は理念。キー演出＝進捗リング（ここ1箇所だけ） -->
+<!-- 2.0 FV写真：画面いっぱいに表示し、固定ヘッダーを上に重ねる。
+     画像に文字が入っているため、画面の縦横比が画像（16:9）から大きく外れる時（スマホ縦・超横長）は
+     切り抜かず全体を見せ、余白は同じ画像のぼかしで埋める -->
+<section class="kv-hero" aria-label="メインビジュアル">
+  <div class="kv-hero-bg" aria-hidden="true"></div>
+  <figure class="kv-hero-visual kv-in" style="--delay:0ms">
+    <img src="images/photo/banner-sharoushi.jpg" alt="健康経営 社労士提携 ― 健康と働きやすい職場づくりを専門家と連携してサポート" width="1600" height="900" fetchpriority="high">
+  </figure>
+  <span class="kv-hero-scroll" aria-hidden="true">SCROLL</span>
+</section>
+
+<!-- 2. KV：h1は理念 -->
 <section class="kv">
   <div class="inner">
     <div>
@@ -177,14 +188,6 @@
       <ul class="kv-badges kv-in" style="--delay:420ms">
         <li>申請書類70部以上を作成代行</li><li>健康づくりの福利厚生を10種導入</li><li>助成金・奨励金の情報を毎月お届け</li>
       </ul>
-    </div>
-
-    <div class="kv-stage">
-      <span class="kv-plate" data-depth=".06" aria-hidden="true"></span>
-      <span class="kv-halo" data-depth=".12" aria-hidden="true"></span>
-      <figure class="kv-visual kv-in" style="--delay:200ms" data-depth="-.03">
-        <img src="images/photo/banner-sharoushi.jpg" alt="健康経営 社労士提携 ― 健康と働きやすい職場づくりを専門家と連携してサポート" width="1600" height="900" fetchpriority="high">
-      </figure>
     </div>
   </div>
 </section>
@@ -763,6 +766,6 @@
 
 <div class="cta-fixed"><a class="btn" href="#contact">無料で相談する</a></div>
 
-<script src="assets/main.js?v=20261212k"></script>
+<script src="assets/main.js?v=20261218a"></script>
 </body>
 </html>
